@@ -29,10 +29,10 @@
         <link rel="canonical" href="https://deepr.gagolewski.com/chapter/220-s3.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/deepr.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/deepr.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/deepr.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>10. S3 classes - Deep R Programming</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
     <link rel="stylesheet" type="text/css" href="../_static/katex-math.css?v=05624691" />
@@ -330,7 +330,7 @@ Refer to the <a class="reference internal" href="000-preface.html#chap-preface">
 <a class="reference external" href="https://github.com/gagolews/deepr">bug/typo reports/fixes</a>
 are appreciated. Make sure to check out
 <a class="reference external" href="https://datawranglingpy.gagolewski.com/"><em>Minimalist Data Wrangling with Python</em></a>
-<span id="id1">[<a class="reference internal" href="999-bibliography.html#id3" title="Gagolewski, M. (2026).  Minimalist Data Wrangling with Python. URL: https://datawranglingpy.gagolewski.com/, DOI: 10.5281/zenodo.6451068.">28</a>]</span>, too.</em></p>
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="999-bibliography.html#id3" title="Gagolewski, M. (2026).  Minimalist Data Wrangling with Python. URL: https://datawranglingpy.gagolewski.com/, DOI: 10.5281/zenodo.6451068.">28</a>]</span>, too.</em></p>
 </div></blockquote>
 <p>Let <code class="docutils literal notranslate"><span class="pre">x</span></code> be a randomly generated matrix with 1 000 000 rows and 1 000 columns,
 <code class="docutils literal notranslate"><span class="pre">y</span></code> be a data frame with results from the latest survey indicating that
@@ -350,7 +350,7 @@ the aforementioned <code class="docutils literal notranslate"><span class="pre">
 Being able to simply call <strong class="command">print</strong><code class="code docutils literal notranslate"><span class="pre">(y)</span></code>
 without having to recall that, yes, <code class="docutils literal notranslate"><span class="pre">y</span></code> is a data frame,
 seems pretty appealing.</p>
-<p>This chapter introduces <em>S3 classes</em> <span id="id2">[<a class="reference internal" href="999-bibliography.html#id52" title="Chambers, J.M. and Hastie, T.J. (1991).  Statistical Models in S. Chapman &amp; Hall.">14</a>]</span>.
+<p>This chapter introduces <em>S3 classes</em> <span class="bibtex-citation" id="id2">[<a class="reference internal" href="999-bibliography.html#id52" title="Chambers, J.M. and Hastie, T.J. (1991).  Statistical Models in S. Chapman &amp; Hall.">14</a>]</span>.
 They provide a lightweight object-orientated programming (OOP) approach
 for automated dispatching calls to <em>generics</em>
 of the type <strong class="command">print</strong><code class="code docutils literal notranslate"><span class="pre">(y)</span></code> to concrete <em>methods</em>
@@ -373,17 +373,17 @@ returns the <em>internal</em> type of an object.
 So far, we were mostly focused on atomic and generic vectors;
 compare <a class="reference internal" href="000-preface.html#fig-data-types-overview"><span class="std std-numref">Figure 1</span></a> in the Preface.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">typeof</span><span class="p">(</span><span class="kc">NULL</span><span class="p">)</span>
-<span class="c1">## [1] &quot;NULL&quot;</span>
+<span class="c1">## [1] "NULL"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">))</span>
-<span class="c1">## [1] &quot;logical&quot;</span>
+<span class="c1">## [1] "logical"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_real_</span><span class="p">))</span>
-<span class="c1">## [1] &quot;double&quot;</span>
-<span class="nf">typeof</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_character_</span><span class="p">))</span>
-<span class="c1">## [1] &quot;character&quot;</span>
+<span class="c1">## [1] "double"</span>
+<span class="nf">typeof</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_character_</span><span class="p">))</span>
+<span class="c1">## [1] "character"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="kc">LETTERS</span><span class="p">))</span>
-<span class="c1">## [1] &quot;list&quot;</span>
+<span class="c1">## [1] "list"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;closure&quot;</span>
+<span class="c1">## [1] "closure"</span>
 </pre></div>
 </div>
 <p>The number of admissible types is small<a class="footnote-reference brackets" href="#footsexptype" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>, but they open the
@@ -408,20 +408,20 @@ behave differently in certain scenarios.</p>
         
     </div><div class="proof-content">
 <p>Let’s equip two identical objects with different <code class="docutils literal notranslate"><span class="pre">class</span></code> attributes.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">xt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="m">123</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;POSIXct&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># POSIX calendar time</span>
-<span class="n">xd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="m">123</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;Date&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">xt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="m">123</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">"POSIXct"</span><span class="p">)</span><span class="w">  </span><span class="c1"># POSIX calendar time</span>
+<span class="n">xd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="m">123</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">"Date"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Both objects are <em>represented</em> using numeric vectors:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">c</span><span class="p">(</span><span class="nf">typeof</span><span class="p">(</span><span class="n">xt</span><span class="p">),</span><span class="w"> </span><span class="nf">typeof</span><span class="p">(</span><span class="n">xd</span><span class="p">))</span>
-<span class="c1">## [1] &quot;double&quot; &quot;double&quot;</span>
+<span class="c1">## [1] "double" "double"</span>
 </pre></div>
 </div>
 <p>However, when printed, they are <em>decoded</em> differently:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="n">xt</span><span class="p">)</span>
-<span class="c1">## [1] &quot;1970-01-01 01:02:03 CET&quot;</span>
+<span class="c1">## [1] "1970-01-01 01:02:03 CET"</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">xd</span><span class="p">)</span>
-<span class="c1">## [1] &quot;1970-05-04&quot;</span>
+<span class="c1">## [1] "1970-05-04"</span>
 </pre></div>
 </div>
 <p>In the former case, 123 is understood as the number of <em>seconds</em>
@@ -433,12 +433,12 @@ object’s virtual class.
 That it only relies on the <code class="docutils literal notranslate"><span class="pre">class</span></code> attribute,
 which might be set, unset, or reset freely,
 is emphasised below.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">xt</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;class&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;Date&quot;</span><span class="w">  </span><span class="c1"># change class from POSIXct to Date</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">xt</span><span class="p">,</span><span class="w"> </span><span class="s">"class"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"Date"</span><span class="w">  </span><span class="c1"># change class from POSIXct to Date</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">xt</span><span class="p">)</span><span class="w">  </span><span class="c1"># same 123, but now interpreted as Date</span>
-<span class="c1">## [1] &quot;1970-05-04&quot;</span>
+<span class="c1">## [1] "1970-05-04"</span>
 <span class="nf">as.numeric</span><span class="p">(</span><span class="n">xt</span><span class="p">)</span><span class="w">  </span><span class="c1"># drops all attributes</span>
 <span class="c1">## [1] 123</span>
-<span class="nf">unclass</span><span class="p">(</span><span class="n">xd</span><span class="p">)</span><span class="w">  </span><span class="c1"># drops the class attribute; `attr&lt;-`(xd, &quot;class&quot;, NULL)</span>
+<span class="nf">unclass</span><span class="p">(</span><span class="n">xd</span><span class="p">)</span><span class="w">  </span><span class="c1"># drops the class attribute; `attr&lt;-`(xd, "class", NULL)</span>
 <span class="c1">## [1] 123</span>
 </pre></div>
 </div>
@@ -461,8 +461,8 @@ grow our joy.</p>
 </div>
 <p>It is an object of the class
 (an object whose <code class="docutils literal notranslate"><span class="pre">class</span></code> attribute is set to):</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;class&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;data.frame&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"class"</span><span class="p">)</span>
+<span class="c1">## [1] "data.frame"</span>
 </pre></div>
 </div>
 <p>Some may say, and they are absolutely right, that
@@ -472,15 +472,15 @@ However, from the current perspective, we should know that
 R data frames are nothing but lists of vectors
 of the same lengths equipped with the <code class="docutils literal notranslate"><span class="pre">names</span></code> and <code class="docutils literal notranslate"><span class="pre">row.names</span></code> attributes.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">typeof</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;list&quot;</span>
-<span class="nf">`attr&lt;-`</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;class&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span><span class="w">  </span><span class="c1"># or unclass(x)</span>
+<span class="c1">## [1] "list"</span>
+<span class="nf">`attr&lt;-`</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"class"</span><span class="p">,</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span><span class="w">  </span><span class="c1"># or unclass(x)</span>
 <span class="c1">## $Sepal.Length</span>
 <span class="c1">## [1] 5.1 4.9 4.7</span>
 <span class="c1">##</span>
 <span class="c1">## $Sepal.Width</span>
 <span class="c1">## [1] 3.5 3.0 3.2</span>
 <span class="c1">##</span>
-<span class="c1">## attr(,&quot;row.names&quot;)</span>
+<span class="c1">## attr(,"row.names")</span>
 <span class="c1">## [1] 1 2 3</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">##   Sepal.Length Sepal.Width</span>
@@ -503,16 +503,16 @@ certain attributes are special, and <code class="docutils literal notranslate"><
 In particular, we can only set <code class="docutils literal notranslate"><span class="pre">class</span></code> to be a character vector
 (possibly of length greater than one; see <a class="reference internal" href="#sec-multi-class"><span class="std std-numref">Section 10.2.5</span></a>).</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">12345</span>
-<span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;class&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w">  </span><span class="c1"># character vectors only</span>
-<span class="c1">## Error in `attr(x, &quot;class&quot;) &lt;- 1`: ! attempt to set invalid &#39;class&#39;</span>
+<span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"class"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w">  </span><span class="c1"># character vectors only</span>
+<span class="c1">## Error in `attr(x, "class") &lt;- 1`: ! attempt to set invalid 'class'</span>
 <span class="c1">##     attribute</span>
 </pre></div>
 </div>
 <p>Furthermore, the <strong class="command">class</strong> function can read the value of
 the <code class="docutils literal notranslate"><span class="pre">class</span></code> attribute. Its replacement version is also available.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">class</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;Date&quot;</span><span class="w">  </span><span class="c1"># set; the same as attr(x, &quot;class&quot;) &lt;- &quot;Date&quot;</span>
-<span class="nf">class</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># get; here, it is the same as attr(x, &quot;class&quot;)</span>
-<span class="c1">## [1] &quot;Date&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">class</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"Date"</span><span class="w">  </span><span class="c1"># set; the same as attr(x, "class") &lt;- "Date"</span>
+<span class="nf">class</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># get; here, it is the same as attr(x, "class")</span>
+<span class="c1">## [1] "Date"</span>
 </pre></div>
 </div>
 <div class="admonition important">
@@ -521,17 +521,17 @@ the <code class="docutils literal notranslate"><span class="pre">class</span></c
 if the corresponding attribute is not set. We call it an <em>implicit</em>
 class. Compare the following results:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">class</span><span class="p">(</span><span class="kc">NULL</span><span class="p">)</span><span class="w">  </span><span class="c1"># no `class` set because NULL cannot have any attributes</span>
-<span class="c1">## [1] &quot;NULL&quot;</span>
+<span class="c1">## [1] "NULL"</span>
 <span class="nf">class</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">))</span><span class="w">  </span><span class="c1"># no attributes so class is implicit (= typeof)</span>
-<span class="c1">## [1] &quot;logical&quot;</span>
-<span class="nf">class</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_real_</span><span class="p">))</span><span class="w">  </span><span class="c1"># typeof returns &quot;double&quot;</span>
-<span class="c1">## [1] &quot;numeric&quot;</span>
-<span class="nf">class</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_character_</span><span class="p">))</span>
-<span class="c1">## [1] &quot;character&quot;</span>
+<span class="c1">## [1] "logical"</span>
+<span class="nf">class</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_real_</span><span class="p">))</span><span class="w">  </span><span class="c1"># typeof returns "double"</span>
+<span class="c1">## [1] "numeric"</span>
+<span class="nf">class</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_character_</span><span class="p">))</span>
+<span class="c1">## [1] "character"</span>
 <span class="nf">class</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="kc">LETTERS</span><span class="p">))</span>
-<span class="c1">## [1] &quot;list&quot;</span>
-<span class="nf">class</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># typeof gives &quot;closure&quot;</span>
-<span class="c1">## [1] &quot;function&quot;</span>
+<span class="c1">## [1] "list"</span>
+<span class="nf">class</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># typeof gives "closure"</span>
+<span class="c1">## [1] "function"</span>
 </pre></div>
 </div>
 <p>Also, <a class="reference internal" href="230-matrix.html#chap-matrix"><span class="std std-numref">Chapter 11</span></a> will explain that any object
@@ -545,9 +545,9 @@ equipped with the <code class="docutils literal notranslate"><span class="pre">d
 <span class="c1">## $dim</span>
 <span class="c1">## [1] 3 1</span>
 <span class="nf">class</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># implicit class</span>
-<span class="c1">## [1] &quot;matrix&quot; &quot;array&quot;</span>
+<span class="c1">## [1] "matrix" "array"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># it is still a numeric vector (under the bonnet)</span>
-<span class="c1">## [1] &quot;double&quot;</span>
+<span class="c1">## [1] "double"</span>
 </pre></div>
 </div>
 </div>
@@ -559,12 +559,12 @@ equipped with the <code class="docutils literal notranslate"><span class="pre">d
 <p>Let’s inspect the source code of the <strong class="command">print</strong> function:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="n">print</span><span class="p">)</span><span class="w">  </span><span class="c1"># sic!</span>
 <span class="c1">## function (x, ...)</span>
-<span class="c1">## UseMethod(&quot;print&quot;)</span>
+<span class="c1">## UseMethod("print")</span>
 <span class="c1">## &lt;environment: namespace:base&gt;</span>
 </pre></div>
 </div>
 <p>Any function like the above<a class="footnote-reference brackets" href="#footusemeth1" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a> we will call from now on
-a <em>generic</em> (an <em>S3 generic</em>, from S version 3 <span id="id10">[<a class="reference internal" href="999-bibliography.html#id52" title="Chambers, J.M. and Hastie, T.J. (1991).  Statistical Models in S. Chapman &amp; Hall.">14</a>]</span>).
+a <em>generic</em> (an <em>S3 generic</em>, from S version 3 <span class="bibtex-citation" id="id10">[<a class="reference internal" href="999-bibliography.html#id52" title="Chambers, J.M. and Hastie, T.J. (1991).  Statistical Models in S. Chapman &amp; Hall.">14</a>]</span>).
 Its only job is to invoke <strong class="command">UseMethod</strong><code class="code docutils literal notranslate"><span class="pre">(&quot;print&quot;)</span></code>.
 It dispatches the control flow to another function,
 referred to as a <em>method</em>, based on the class of the first argument.</p>
@@ -579,8 +579,8 @@ available<a class="footnote-reference brackets" href="#footusemeth2" id="id11" r
 version of the <code class="docutils literal notranslate"><span class="pre">factor</span></code> type that we discuss later.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span>
 <span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span>
-<span class="w">    </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">),</span>
-<span class="w">    </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;categorical&quot;</span>
+<span class="w">    </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">class</span><span class="o">=</span><span class="s">"categorical"</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -596,10 +596,10 @@ Hence, when we call <strong class="command">print</strong>, the <em>default</em>
 invoked:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">## [1] 1 3 2 1 1 1 3</span>
-<span class="c1">## attr(,&quot;levels&quot;)</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot;</span>
-<span class="c1">## attr(,&quot;class&quot;)</span>
-<span class="c1">## [1] &quot;categorical&quot;</span>
+<span class="c1">## attr(,"levels")</span>
+<span class="c1">## [1] "a" "b" "c"</span>
+<span class="c1">## attr(,"class")</span>
+<span class="c1">## [1] "categorical"</span>
 </pre></div>
 </div>
 <p>This is the standard function for displaying numeric vectors.
@@ -607,10 +607,10 @@ We are well familiar with it. Its name is <strong class="command">print.default<
 and we can always call it directly:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print.default</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># the default print method</span>
 <span class="c1">## [1] 1 3 2 1 1 1 3</span>
-<span class="c1">## attr(,&quot;levels&quot;)</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;c&quot;</span>
-<span class="c1">## attr(,&quot;class&quot;)</span>
-<span class="c1">## [1] &quot;categorical&quot;</span>
+<span class="c1">## attr(,"levels")</span>
+<span class="c1">## [1] "a" "b" "c"</span>
+<span class="c1">## attr(,"class")</span>
+<span class="c1">## [1] "categorical"</span>
 </pre></div>
 </div>
 <p>However, we can introduce a designated method for printing
@@ -618,18 +618,18 @@ and we can always call it directly:</p>
 <strong class="command">print.categorical</strong>:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">print.categorical</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">x_character</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">)[</span><span class="nf">unclass</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
+<span class="w">    </span><span class="n">x_character</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">)[</span><span class="nf">unclass</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
 <span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="n">x_character</span><span class="p">)</span><span class="w">  </span><span class="c1"># calls `print.default`</span>
-<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">&quot;Categories: %s\n&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">paste</span><span class="p">(</span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">)))</span>
-<span class="w">    </span><span class="nf">invisible</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># this is what all print methods do; see help(&quot;print&quot;)</span>
+<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"Categories: %s\n"</span><span class="p">,</span>
+<span class="w">        </span><span class="nf">paste</span><span class="p">(</span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">),</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">", "</span><span class="p">)))</span>
+<span class="w">    </span><span class="nf">invisible</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># this is what all print methods do; see help("print")</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>Calling <strong class="command">print</strong> automatically dispatches
 the control flow to this method:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;a&quot; &quot;c&quot; &quot;b&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;c&quot;</span>
+<span class="c1">## [1] "a" "c" "b" "a" "a" "a" "c"</span>
 <span class="c1">## Categories: a, b, c</span>
 </pre></div>
 </div>
@@ -649,7 +649,7 @@ as defining a function that calls <strong class="command">UseMethod</strong>.
 For instance, here is a dispatcher which creates new objects of the
 <code class="docutils literal notranslate"><span class="pre">categorical</span></code> class based on other objects:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">as.categorical</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">UseMethod</span><span class="p">(</span><span class="s">&quot;as.categorical&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># synonym: UseMethod(&quot;as.categorical&quot;, x)</span>
+<span class="w">    </span><span class="nf">UseMethod</span><span class="p">(</span><span class="s">"as.categorical"</span><span class="p">)</span><span class="w">  </span><span class="c1"># synonym: UseMethod("as.categorical", x)</span>
 </pre></div>
 </div>
 <p>We always need to define the default method:</p>
@@ -660,18 +660,18 @@ For instance, here is a dispatcher which creates new objects of the
 <span class="w">    </span><span class="n">xu</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">unique</span><span class="p">(</span><span class="nf">sort</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w">  </span><span class="c1"># drops NAs</span>
 <span class="w">    </span><span class="nf">structure</span><span class="p">(</span>
 <span class="w">        </span><span class="nf">match</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">xu</span><span class="p">),</span>
-<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;categorical&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">"categorical"</span><span class="p">,</span>
 <span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="n">xu</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>Testing:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">as.categorical</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;d&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">))</span>
-<span class="c1">## [1] &quot;a&quot; &quot;c&quot; &quot;a&quot; &quot;a&quot; &quot;d&quot; &quot;c&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">as.categorical</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"d"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">))</span>
+<span class="c1">## [1] "a" "c" "a" "a" "d" "c"</span>
 <span class="c1">## Categories: a, c, d</span>
 <span class="nf">as.categorical</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
-<span class="c1">## [1] &quot;3&quot; &quot;6&quot; &quot;4&quot; NA  &quot;9&quot; &quot;9&quot; &quot;6&quot; NA  &quot;3&quot;</span>
+<span class="c1">## [1] "3" "6" "4" NA  "9" "9" "6" NA  "3"</span>
 <span class="c1">## Categories: 3, 4, 6, 9</span>
 </pre></div>
 </div>
@@ -687,7 +687,7 @@ of data types because it relies on the <em>built-in generic</em>
 <p>We might want to forbid the conversion from lists
 because it does not necessarily make sense:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">as.categorical.list</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">stop</span><span class="p">(</span><span class="s">&quot;conversion of lists to categorical is not supported&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">stop</span><span class="p">(</span><span class="s">"conversion of lists to categorical is not supported"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The users can always be instructed in the method’s documentation
@@ -701,7 +701,7 @@ prior to a call to <strong class="command">as.categorical</strong>.</p>
     </div><div class="proof-content">
 <p>The default method deals with logical vectors perfectly fine:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">as.categorical</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">))</span><span class="w">  </span><span class="c1"># as.categorical.default</span>
-<span class="c1">## [1] &quot;TRUE&quot;  &quot;FALSE&quot; NA      NA      &quot;FALSE&quot;</span>
+<span class="c1">## [1] "TRUE"  "FALSE" NA      NA      "FALSE"</span>
 <span class="c1">## Categories: FALSE, TRUE</span>
 </pre></div>
 </div>
@@ -716,15 +716,15 @@ numeric yield 0 and 1, respectively:</p>
 <span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.logical</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># or maybe stopifnot(is.logical(x))?</span>
 <span class="w">    </span><span class="nf">structure</span><span class="p">(</span>
 <span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w">  </span><span class="c1"># only 1, 2, and NAs will be generated</span>
-<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;categorical&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;FALSE&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;TRUE&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">"categorical"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"FALSE"</span><span class="p">,</span><span class="w"> </span><span class="s">"TRUE"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>It spawns the same result as the default method but is slightly faster.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">as.categorical</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">))</span><span class="w">  </span><span class="c1"># as.categorical.logical</span>
-<span class="c1">## [1] &quot;TRUE&quot;  &quot;FALSE&quot; NA      NA      &quot;FALSE&quot;</span>
+<span class="c1">## [1] "TRUE"  "FALSE" NA      NA      "FALSE"</span>
 <span class="c1">## Categories: FALSE, TRUE</span>
 </pre></div>
 </div>
@@ -769,17 +769,17 @@ to name a few.</p>
 The default one does not make much sense for the objects
 of our custom type:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">as.character</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;1&quot; &quot;3&quot; &quot;2&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;3&quot;</span>
+<span class="c1">## [1] "1" "3" "2" "1" "1" "1" "3"</span>
 </pre></div>
 </div>
 <p>So:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">as.character.categorical</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">)[</span><span class="nf">unclass</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
+<span class="w">    </span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">)[</span><span class="nf">unclass</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
 </pre></div>
 </div>
 <p>And now:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">as.character</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;a&quot; &quot;c&quot; &quot;b&quot; &quot;a&quot; &quot;a&quot; &quot;a&quot; &quot;c&quot;</span>
+<span class="c1">## [1] "a" "c" "b" "a" "a" "a" "c"</span>
 </pre></div>
 </div>
 </div></div><div class="proof proof-type-exercise" id="id49">
@@ -800,7 +800,7 @@ methods for objects of the class <code class="docutils literal notranslate"><spa
 if we forget to overload the to-numeric converter,
 some users might be puzzled<a class="footnote-reference brackets" href="#footpuzzle" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a> when they see:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.categorical</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">42</span><span class="p">,</span><span class="w"> </span><span class="m">666</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">)))</span>
-<span class="c1">## [1] &quot;4&quot;   &quot;9&quot;   &quot;100&quot; &quot;9&quot;   &quot;9&quot;   &quot;100&quot; &quot;42&quot;  &quot;666&quot; &quot;4&quot;</span>
+<span class="c1">## [1] "4"   "9"   "100" "9"   "9"   "100" "42"  "666" "4"</span>
 <span class="c1">## Categories: 100, 4, 42, 666, 9</span>
 <span class="nf">as.double</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># synonym: as.numeric(x); here, it calls as.double.default(x)</span>
 <span class="c1">## [1] 2 5 1 5 5 1 3 4 2</span>
@@ -824,8 +824,8 @@ some users might be puzzled<a class="footnote-reference brackets" href="#footpuz
 <p>We can still use <strong class="command">unclass</strong> to fetch the codes:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">unclass</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">## [1] 2 5 1 5 5 1 3 4 2</span>
-<span class="c1">## attr(,&quot;levels&quot;)</span>
-<span class="c1">## [1] &quot;100&quot; &quot;4&quot;   &quot;42&quot;  &quot;666&quot; &quot;9&quot;</span>
+<span class="c1">## attr(,"levels")</span>
+<span class="c1">## [1] "100" "4"   "42"  "666" "9"</span>
 </pre></div>
 </div>
 <p>It is because the foregoing returns a class-free object,
@@ -888,7 +888,7 @@ dispatches to the above method:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
 <span class="n">xc</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.categorical</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="nf">c</span><span class="p">(</span><span class="n">xc</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># c.categorical</span>
-<span class="c1">##  [1] &quot;9&quot; &quot;5&quot; &quot;7&quot; &quot;7&quot; &quot;2&quot; &quot;9&quot; &quot;5&quot; &quot;7&quot; &quot;7&quot; &quot;2&quot;</span>
+<span class="c1">##  [1] "9" "5" "7" "7" "2" "9" "5" "7" "7" "2"</span>
 <span class="c1">## Categories: 2, 5, 7, 9</span>
 </pre></div>
 </div>
@@ -912,7 +912,7 @@ through the basic ones.</p>
 <p>In most cases, S3 methods can be called directly to get the desired
 outcome:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">c.categorical</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">xc</span><span class="p">)</span><span class="w">  </span><span class="c1"># force a call to the specific method</span>
-<span class="c1">##  [1] &quot;9&quot; &quot;5&quot; &quot;7&quot; &quot;7&quot; &quot;2&quot; &quot;9&quot; &quot;5&quot; &quot;7&quot; &quot;7&quot; &quot;2&quot;</span>
+<span class="c1">##  [1] "9" "5" "7" "7" "2" "9" "5" "7" "7" "2"</span>
 <span class="c1">## Categories: 2, 5, 7, 9</span>
 </pre></div>
 </div>
@@ -948,7 +948,7 @@ into three clusters using the <span class="math">\(k\)</span>-means algorithm:</
 <span class="c1">##  [1] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</span>
 <span class="c1">## [36] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
 <span class="c1">## [71] 2 2 2 2 2 2 2 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
-<span class="c1">##  [ reached &#39;max&#39; / getOption(&quot;max.print&quot;) -- omitted 51 entries ]</span>
+<span class="c1">##  [ reached 'max' / getOption("max.print") -- omitted 51 entries ]</span>
 <span class="c1">##</span>
 <span class="c1">## Within cluster sum of squares by cluster:</span>
 <span class="c1">## [1] 15.151 39.821 23.879</span>
@@ -956,19 +956,19 @@ into three clusters using the <span class="math">\(k\)</span>-means algorithm:</
 <span class="c1">##</span>
 <span class="c1">## Available components:</span>
 <span class="c1">##</span>
-<span class="c1">## [1] &quot;cluster&quot;      &quot;centers&quot;      &quot;totss&quot;        &quot;withinss&quot;</span>
-<span class="c1">## [5] &quot;tot.withinss&quot; &quot;betweenss&quot;    &quot;size&quot;         &quot;iter&quot;</span>
-<span class="c1">## [9] &quot;ifault&quot;</span>
+<span class="c1">## [1] "cluster"      "centers"      "totss"        "withinss"</span>
+<span class="c1">## [5] "tot.withinss" "betweenss"    "size"         "iter"</span>
+<span class="c1">## [9] "ifault"</span>
 </pre></div>
 </div>
 <p>It is an object of the class:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">class</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-<span class="c1">## [1] &quot;kmeans&quot;</span>
+<span class="c1">## [1] "kmeans"</span>
 </pre></div>
 </div>
 <p>which, in fact, is a:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">typeof</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-<span class="c1">## [1] &quot;list&quot;</span>
+<span class="c1">## [1] "list"</span>
 </pre></div>
 </div>
 <p>The underlying list looks like:</p>
@@ -977,7 +977,7 @@ into three clusters using the <span class="math">\(k\)</span>-means algorithm:</
 <span class="c1">##  [1] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1</span>
 <span class="c1">## [36] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
 <span class="c1">## [71] 2 2 2 2 2 2 2 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2</span>
-<span class="c1">##  [ reached &#39;max&#39; / getOption(&quot;max.print&quot;) -- omitted 51 entries ]</span>
+<span class="c1">##  [ reached 'max' / getOption("max.print") -- omitted 51 entries ]</span>
 <span class="c1">##</span>
 <span class="c1">## $centers</span>
 <span class="c1">##   Sepal.Length Sepal.Width Petal.Length Petal.Width</span>
@@ -1012,7 +1012,7 @@ only because there is a <strong class="command">print</strong> method overloaded
 for objects of the <code class="docutils literal notranslate"><span class="pre">kmeans</span></code> class.</p>
 <p>But is there?</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">print.kmeans</span>
-<span class="c1">## Error: ! object &#39;print.kmeans&#39; not found</span>
+<span class="c1">## Error: ! object 'print.kmeans' not found</span>
 </pre></div>
 </div>
 <p>Even though the method is hidden (internal) in the <strong class="program">stats</strong> package’s
@@ -1027,16 +1027,16 @@ or referring to <strong class="program">stats</strong><code class="code docutils
 <p>The <code class="docutils literal notranslate"><span class="pre">class</span></code> attribute can be instantiated as a character vector
 of any length. For example:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Sys.time</span><span class="p">())</span>
-<span class="c1">## [1] &quot;2026-07-30 14:11:33 CEST&quot;</span>
-<span class="p">(</span><span class="n">t2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">strptime</span><span class="p">(</span><span class="s">&quot;2021-08-15T12:59:59+1000&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;%Y-%m-%dT%H:%M:%S%z&quot;</span><span class="p">))</span>
-<span class="c1">## [1] &quot;2021-08-15 04:59:59&quot;</span>
+<span class="c1">## [1] "2026-11-30 10:27:06 CET"</span>
+<span class="p">(</span><span class="n">t2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">strptime</span><span class="p">(</span><span class="s">"2021-08-15T12:59:59+1000"</span><span class="p">,</span><span class="w"> </span><span class="s">"%Y-%m-%dT%H:%M:%S%z"</span><span class="p">))</span>
+<span class="c1">## [1] "2021-08-15 04:59:59"</span>
 </pre></div>
 </div>
 <p>Let’s inspect the classes of these two objects:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">class</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span>
-<span class="c1">## [1] &quot;POSIXct&quot; &quot;POSIXt&quot;</span>
+<span class="c1">## [1] "POSIXct" "POSIXt"</span>
 <span class="nf">class</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span>
-<span class="c1">## [1] &quot;POSIXlt&quot; &quot;POSIXt&quot;</span>
+<span class="c1">## [1] "POSIXlt" "POSIXt"</span>
 </pre></div>
 </div>
 <p><a class="reference internal" href="#sec-datetime"><span class="std std-numref">Section 10.3.1</span></a> will discuss date-time classes in more detail.
@@ -1069,7 +1069,7 @@ determined as follows:</p>
     </div><div class="proof-content">
 <p>There is a method <strong class="command">diff</strong> for objects of the class
 <code class="docutils literal notranslate"><span class="pre">POSIXt</span></code> that carries a statement:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">r</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">inherits</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;POSIXlt&quot;</span><span class="p">))</span><span class="w"> </span><span class="nf">as.POSIXct</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">x</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">r</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">inherits</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"POSIXlt"</span><span class="p">))</span><span class="w"> </span><span class="nf">as.POSIXct</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">x</span>
 </pre></div>
 </div>
 <p>This way, we can process both <code class="docutils literal notranslate"><span class="pre">POSIXct</span></code> and <code class="docutils literal notranslate"><span class="pre">POSIXlt</span></code> instances
@@ -1114,8 +1114,8 @@ Ours will have the same interface then:</p>
 <span class="p">{</span>
 <span class="w">    </span><span class="nf">structure</span><span class="p">(</span>
 <span class="w">        </span><span class="nf">unclass</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="n">i</span><span class="p">],</span><span class="w">  </span><span class="c1"># `[`(unclass(x), i)</span>
-<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;categorical&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># the same levels as input</span>
+<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">"categorical"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">)</span><span class="w">  </span><span class="c1"># the same levels as input</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="p">}</span>
 </pre></div>
@@ -1128,9 +1128,9 @@ Alternatively, we can also invoke <strong class="command">NextMethod</strong>:</
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">`[.categorical`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="nf">structure</span><span class="p">(</span>
-<span class="w">        </span><span class="nf">NextMethod</span><span class="p">(</span><span class="s">&quot;[&quot;</span><span class="p">),</span><span class="w">  </span><span class="c1"># call default method, passing `x` and `i`</span>
-<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;categorical&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># the same levels as input</span>
+<span class="w">        </span><span class="nf">NextMethod</span><span class="p">(</span><span class="s">"["</span><span class="p">),</span><span class="w">  </span><span class="c1"># call default method, passing `x` and `i`</span>
+<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">"categorical"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">)</span><span class="w">  </span><span class="c1"># the same levels as input</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="p">}</span>
 </pre></div>
@@ -1138,19 +1138,19 @@ Alternatively, we can also invoke <strong class="command">NextMethod</strong>:</
 <p>We can also introduce the replacement version of this operator:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">`[&lt;-.categorical`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">levels</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">levels</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">)</span>
 <span class="w">    </span><span class="n">value</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="p">)</span><span class="w">  </span><span class="c1"># integer codes corresponding to levels</span>
 <span class="w">    </span><span class="nf">structure</span><span class="p">(</span>
-<span class="w">        </span><span class="nf">NextMethod</span><span class="p">(</span><span class="s">&quot;[&lt;-&quot;</span><span class="p">),</span><span class="w">  </span><span class="c1"># call default method, passing `x`, `i`, `values`</span>
-<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;categorical&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nf">NextMethod</span><span class="p">(</span><span class="s">"[&lt;-"</span><span class="p">),</span><span class="w">  </span><span class="c1"># call default method, passing `x`, `i`, `values`</span>
+<span class="w">        </span><span class="n">class</span><span class="o">=</span><span class="s">"categorical"</span><span class="p">,</span>
 <span class="w">        </span><span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="w">  </span><span class="c1"># same levels as input</span>
 <span class="w">    </span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1"># # or, equivalently:</span>
 <span class="w">    </span><span class="c1"># structure(</span>
-<span class="w">    </span><span class="c1">#     `[&lt;-`(unclass(x), i, value=match(value, attr(x, &quot;levels&quot;))),</span>
-<span class="w">    </span><span class="c1">#     class=&quot;categorical&quot;,</span>
-<span class="w">    </span><span class="c1">#     levels=attr(x, &quot;levels&quot;)</span>
+<span class="w">    </span><span class="c1">#     `[&lt;-`(unclass(x), i, value=match(value, attr(x, "levels"))),</span>
+<span class="w">    </span><span class="c1">#     class="categorical",</span>
+<span class="w">    </span><span class="c1">#     levels=attr(x, "levels")</span>
 <span class="w">    </span><span class="c1"># )</span>
 <span class="p">}</span>
 </pre></div>
@@ -1158,11 +1158,11 @@ Alternatively, we can also invoke <strong class="command">NextMethod</strong>:</
 <p>Testing:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.categorical</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">9</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
 <span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">]</span>
-<span class="c1">## [1] &quot;3&quot; &quot;6&quot; &quot;4&quot; NA</span>
+<span class="c1">## [1] "3" "6" "4" NA</span>
 <span class="c1">## Categories: 3, 4, 6, 9</span>
-<span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;6&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;7&quot;</span><span class="p">)</span>
+<span class="n">x</span><span class="p">[</span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"6"</span><span class="p">,</span><span class="w"> </span><span class="s">"7"</span><span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;6&quot; NA  &quot;6&quot; NA  &quot;9&quot; &quot;9&quot; &quot;6&quot; NA  &quot;3&quot;</span>
+<span class="c1">## [1] "6" NA  "6" NA  "9" "9" "6" NA  "3"</span>
 <span class="c1">## Categories: 3, 4, 6, 9</span>
 </pre></div>
 </div>
@@ -1211,10 +1211,10 @@ of whether the classed object is the first or the second operand.</p>
 <p>If two operands are classed, and different methods are
 overloaded for both, a warning will be generated,
 and the default internal method will be called.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">`==.A`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;A&quot;</span>
-<span class="n">`==.B`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;B&quot;</span>
-<span class="nf">structure</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;A&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;B&quot;</span><span class="p">)</span>
-<span class="c1">## Warning: Incompatible methods (&quot;==.A&quot;, &quot;==.B&quot;) for &quot;==&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">`==.A`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span><span class="w"> </span><span class="s">"A"</span>
+<span class="n">`==.B`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span><span class="w"> </span><span class="s">"B"</span>
+<span class="nf">structure</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">"A"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">"B"</span><span class="p">)</span>
+<span class="c1">## Warning: Incompatible methods ("==.A", "==.B") for "=="</span>
 <span class="c1">## [1] FALSE    NA  TRUE</span>
 </pre></div>
 </div>
@@ -1225,8 +1225,8 @@ and the default internal method will be called.</p>
 we can define the meaning of all binary operators at once.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">Ops.categorical</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">e1</span><span class="p">,</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">.Generic</span><span class="w"> </span><span class="o">%notin%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;&lt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&lt;=&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&gt;=&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;==&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;!=&quot;</span><span class="p">))</span>
-<span class="w">        </span><span class="nf">stop</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">&quot;%s not defined for &#39;categorical&#39; objects&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">.Generic</span><span class="p">))</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">.Generic</span><span class="w"> </span><span class="o">%notin%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"&lt;"</span><span class="p">,</span><span class="w"> </span><span class="s">"&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s">"&lt;="</span><span class="p">,</span><span class="w"> </span><span class="s">"&gt;="</span><span class="p">,</span><span class="w"> </span><span class="s">"=="</span><span class="p">,</span><span class="w"> </span><span class="s">"!="</span><span class="p">))</span>
+<span class="w">        </span><span class="nf">stop</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"%s not defined for 'categorical' objects"</span><span class="p">,</span><span class="w"> </span><span class="n">.Generic</span><span class="p">))</span>
 <span class="w">    </span><span class="n">e1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.character</span><span class="p">(</span><span class="n">e1</span><span class="p">)</span>
 <span class="w">    </span><span class="n">e2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.character</span><span class="p">(</span><span class="n">e2</span><span class="p">)</span>
 <span class="w">    </span><span class="nf">NextMethod</span><span class="p">(</span><span class="n">.Generic</span><span class="p">)</span><span class="w">  </span><span class="c1"># dispatch to the default method (for character)</span>
@@ -1263,41 +1263,41 @@ as a simple exercise for the studious reader.</p>
 <section id="date-time-etc">
 <span id="sec-datetime"></span><h3><span class="section-number">10.3.1. </span>Date, time, etc.<a class="headerlink" href="#date-time-etc" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">Date</span></code> class represents… dates (calendar ones, not fruits).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">curd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">Sys.Date</span><span class="p">(),</span><span class="w"> </span><span class="nf">as.Date</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;1969-12-31&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;1970-01-01&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;2026-07-30&quot;</span><span class="p">))))</span>
-<span class="c1">## [1] &quot;2026-07-30&quot; &quot;1969-12-31&quot; &quot;1970-01-01&quot; &quot;2026-07-30&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">curd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">Sys.Date</span><span class="p">(),</span><span class="w"> </span><span class="nf">as.Date</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"1969-12-31"</span><span class="p">,</span><span class="w"> </span><span class="s">"1970-01-01"</span><span class="p">,</span><span class="w"> </span><span class="s">"2026-07-30"</span><span class="p">))))</span>
+<span class="c1">## [1] "2026-11-30" "1969-12-31" "1970-01-01" "2026-07-30"</span>
 <span class="nf">class</span><span class="p">(</span><span class="n">curd</span><span class="p">)</span>
-<span class="c1">## [1] &quot;Date&quot;</span>
+<span class="c1">## [1] "Date"</span>
 </pre></div>
 </div>
 <p>Complex types are built on basic ones. Underneath,
 what we deal with here is:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">typeof</span><span class="p">(</span><span class="n">curd</span><span class="p">)</span>
-<span class="c1">## [1] &quot;double&quot;</span>
+<span class="c1">## [1] "double"</span>
 <span class="nf">unclass</span><span class="p">(</span><span class="n">curd</span><span class="p">)</span>
-<span class="c1">## [1] 20664    -1     0 20664</span>
+<span class="c1">## [1] 20787    -1     0 20664</span>
 </pre></div>
 </div>
 <p>which is the number of days since the <em>UNIX epoch</em>,
 1970-01-01T00:00:00+0000 (midnight GMT/UTC).</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">POSIXct</span></code> (calendar time) class represents date-time objects:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">curt</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Sys.time</span><span class="p">())</span>
-<span class="c1">## [1] &quot;2026-07-30 14:11:33 CEST&quot;</span>
+<span class="c1">## [1] "2026-11-30 10:27:06 CET"</span>
 <span class="nf">class</span><span class="p">(</span><span class="n">curt</span><span class="p">)</span>
-<span class="c1">## [1] &quot;POSIXct&quot; &quot;POSIXt&quot;</span>
+<span class="c1">## [1] "POSIXct" "POSIXt"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="n">curt</span><span class="p">)</span>
-<span class="c1">## [1] &quot;double&quot;</span>
+<span class="c1">## [1] "double"</span>
 <span class="nf">unclass</span><span class="p">(</span><span class="n">curt</span><span class="p">)</span>
-<span class="c1">## [1] 1785413493</span>
+<span class="c1">## [1] 1.796e+09</span>
 </pre></div>
 </div>
 <p>Underneath, it is the number of seconds since the UNIX epoch.
 By default, whilst printing, the current default time zone
 is used (see <strong class="command">Sys.timezone</strong>).
 However, such objects can be equipped with the <code class="docutils literal notranslate"><span class="pre">tzone</span></code> attribute.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">structure</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;POSIXct&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;POSIXt&quot;</span><span class="p">))</span><span class="w">  </span><span class="c1"># using current default time zone</span>
-<span class="c1">## [1] &quot;1970-01-01 01:00:01 CET&quot;</span>
-<span class="nf">structure</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;POSIXct&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;POSIXt&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">tzone</span><span class="o">=</span><span class="s">&quot;UTC&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;1970-01-01 00:00:01 UTC&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">structure</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"POSIXct"</span><span class="p">,</span><span class="w"> </span><span class="s">"POSIXt"</span><span class="p">))</span><span class="w">  </span><span class="c1"># using current default time zone</span>
+<span class="c1">## [1] "1970-01-01 01:00:01 CET"</span>
+<span class="nf">structure</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"POSIXct"</span><span class="p">,</span><span class="w"> </span><span class="s">"POSIXt"</span><span class="p">),</span><span class="w"> </span><span class="n">tzone</span><span class="o">=</span><span class="s">"UTC"</span><span class="p">)</span>
+<span class="c1">## [1] "1970-01-01 00:00:01 UTC"</span>
 </pre></div>
 </div>
 <p>In both cases, the time is 1 second after the beginning of the UNIX epoch.
@@ -1313,13 +1313,13 @@ though.</p>
 midnights in different time zones.</p>
 </div></div><p>The <code class="docutils literal notranslate"><span class="pre">POSIXlt</span></code> (local time) class is represented using a list
 of atomic vectors<a class="footnote-reference brackets" href="#footposixlt" id="id24" role="doc-noteref"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></a>.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.POSIXlt</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="s">&quot;1970-01-01 00:00:00&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="s">&quot;2030-12-31 23:59:59&quot;</span><span class="p">)))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.POSIXlt</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="s">"1970-01-01 00:00:00"</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="s">"2030-12-31 23:59:59"</span><span class="p">)))</span>
 <span class="c1">##                         a                         b</span>
-<span class="c1">## &quot;1970-01-01 00:00:00 CET&quot; &quot;2030-12-31 23:59:59 CET&quot;</span>
+<span class="c1">## "1970-01-01 00:00:00 CET" "2030-12-31 23:59:59 CET"</span>
 <span class="nf">class</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;POSIXlt&quot; &quot;POSIXt&quot;</span>
+<span class="c1">## [1] "POSIXlt" "POSIXt"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;list&quot;</span>
+<span class="c1">## [1] "list"</span>
 <span class="nf">str</span><span class="p">(</span><span class="nf">unclass</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w">  </span><span class="c1"># calling str instead of print to make display more compact</span>
 <span class="c1">## List of 11</span>
 <span class="c1">##  $ sec   : num [1:2] 0 59</span>
@@ -1328,14 +1328,14 @@ of atomic vectors<a class="footnote-reference brackets" href="#footposixlt" id="
 <span class="c1">##  $ mday  : int [1:2] 1 31</span>
 <span class="c1">##  $ mon   : int [1:2] 0 11</span>
 <span class="c1">##  $ year  : Named int [1:2] 70 130</span>
-<span class="c1">##   ..- attr(*, &quot;names&quot;)= chr [1:2] &quot;a&quot; &quot;b&quot;</span>
+<span class="c1">##   ..- attr(*, "names")= chr [1:2] "a" "b"</span>
 <span class="c1">##  $ wday  : int [1:2] 4 2</span>
 <span class="c1">##  $ yday  : int [1:2] 0 364</span>
 <span class="c1">##  $ isdst : int [1:2] 0 0</span>
-<span class="c1">##  $ zone  : chr [1:2] &quot;CET&quot; &quot;CET&quot;</span>
+<span class="c1">##  $ zone  : chr [1:2] "CET" "CET"</span>
 <span class="c1">##  $ gmtoff: int [1:2] NA NA</span>
-<span class="c1">##  - attr(*, &quot;tzone&quot;)= chr [1:3] &quot;&quot; &quot;CET&quot; &quot;CEST&quot;</span>
-<span class="c1">##  - attr(*, &quot;balanced&quot;)= logi TRUE</span>
+<span class="c1">##  - attr(*, "tzone")= chr [1:3] "" "CET" "CEST"</span>
+<span class="c1">##  - attr(*, "balanced")= logi TRUE</span>
 </pre></div>
 </div>
 <div class="proof proof-type-exercise" id="id58">
@@ -1383,7 +1383,7 @@ they yield an object of the class <code class="docutils literal notranslate"><sp
 <span class="nf">diff</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">curt</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+1</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+7</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+67</span><span class="p">))</span>
 <span class="c1">## Time differences in secs</span>
 <span class="c1">## [1]  1  6 60</span>
-<span class="nf">diff</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">curt</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+1</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+7</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+67</span><span class="p">),</span><span class="w"> </span><span class="n">units</span><span class="o">=</span><span class="s">&quot;m&quot;</span><span class="p">)</span>
+<span class="nf">diff</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">curt</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+1</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+7</span><span class="p">,</span><span class="w"> </span><span class="n">curt</span><span class="m">+67</span><span class="p">),</span><span class="w"> </span><span class="n">units</span><span class="o">=</span><span class="s">"m"</span><span class="p">)</span>
 <span class="c1">## Time differences in mins</span>
 <span class="c1">## [1] 0.016667 0.100000 1.000000</span>
 </pre></div>
@@ -1423,7 +1423,7 @@ to execute a given expression:</p>
 <span class="c1">## [1] 4999488</span>
 <span class="nf">print</span><span class="p">(</span><span class="nf">proc.time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="w">  </span><span class="c1"># elapsed time</span>
 <span class="c1">##    user  system elapsed</span>
-<span class="c1">##   0.104   0.006   0.111</span>
+<span class="c1">##   0.091   0.005   0.096</span>
 </pre></div>
 </div>
 <p>The function returns an object of the class <code class="docutils literal notranslate"><span class="pre">proc_time</span></code>.
@@ -1434,8 +1434,8 @@ Inspect how it is represented internally.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">factor</span></code> class is often used to represent qualitative
 data, e.g., species, groups, types. In fact, <code class="docutils literal notranslate"><span class="pre">categorical</span></code> (our example
 class) was inspired by the built-in <code class="docutils literal notranslate"><span class="pre">factor</span></code>.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sausage&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">))</span>
-<span class="c1">## [1] &quot;spam&quot;    &quot;spam&quot;    &quot;bacon&quot;   &quot;sausage&quot; &quot;spam&quot;    &quot;bacon&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"sausage"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">))</span>
+<span class="c1">## [1] "spam"    "spam"    "bacon"   "sausage" "spam"    "bacon"</span>
 <span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 <span class="c1">## [1] spam    spam    bacon   sausage spam    bacon</span>
 <span class="c1">## Levels: bacon sausage spam</span>
@@ -1449,21 +1449,21 @@ They are equipped with the special
 (as in <a class="reference internal" href="140-list.html#sec-special-attributes"><span class="std std-numref">Section 4.4.3</span></a>) <code class="docutils literal notranslate"><span class="pre">levels</span></code>
 attribute, which is a character vector of length <span class="math">\(k\)</span><a class="footnote-reference brackets" href="#footfactorint" id="id27" role="doc-noteref"><span class="fn-bracket">[</span>22<span class="fn-bracket">]</span></a>.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">class</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-<span class="c1">## [1] &quot;factor&quot;</span>
+<span class="c1">## [1] "factor"</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-<span class="c1">## [1] &quot;integer&quot;</span>
+<span class="c1">## [1] "integer"</span>
 <span class="nf">unclass</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 <span class="c1">## [1] 3 3 1 2 3 1</span>
-<span class="c1">## attr(,&quot;levels&quot;)</span>
-<span class="c1">## [1] &quot;bacon&quot;   &quot;sausage&quot; &quot;spam&quot;</span>
-<span class="nf">attr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># also: levels(f)</span>
-<span class="c1">## [1] &quot;bacon&quot;   &quot;sausage&quot; &quot;spam&quot;</span>
+<span class="c1">## attr(,"levels")</span>
+<span class="c1">## [1] "bacon"   "sausage" "spam"</span>
+<span class="nf">attr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">)</span><span class="w">  </span><span class="c1"># also: levels(f)</span>
+<span class="c1">## [1] "bacon"   "sausage" "spam"</span>
 </pre></div>
 </div>
 <p>Factors are often used instead of character vectors defined over
 a small number of unique labels<a class="footnote-reference brackets" href="#footstrcache" id="id29" role="doc-noteref"><span class="fn-bracket">[</span>23<span class="fn-bracket">]</span></a>,
 where there is a need to manipulate their levels conveniently.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;levels&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># also levels(f) &lt;- c(....new...)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="s">"levels"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">)</span><span class="w">  </span><span class="c1"># also levels(f) &lt;- c(....new...)</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 <span class="c1">## [1] c c a b c a</span>
 <span class="c1">## Levels: a b c</span>
@@ -1535,15 +1535,15 @@ of certain methods for factor objects might have no effect.</p>
 it is not indexing by labels using the <code class="docutils literal notranslate"><span class="pre">names</span></code> attribute.
 Instead, we get <code class="docutils literal notranslate"><span class="pre">x[</span></code><strong class="command">as.numeric</strong><code class="code docutils literal notranslate"><span class="pre">(f)]</span></code>;
 the underlying codes determine the positions.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">h</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">))</span>
-<span class="nf">levels</span><span class="p">(</span><span class="n">h</span><span class="p">)[</span><span class="n">h</span><span class="p">]</span><span class="w">  </span><span class="c1"># the same as c(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)[c(1, 2, 1, 3, 1, 3)]</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot; &quot;a&quot; &quot;c&quot; &quot;a&quot; &quot;c&quot;</span>
-<span class="nf">c</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="s">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="s">&quot;y&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">=</span><span class="s">&quot;z&quot;</span><span class="p">)[</span><span class="n">h</span><span class="p">]</span><span class="w">  </span><span class="c1"># names are not used whilst indexing</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">h</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">))</span>
+<span class="nf">levels</span><span class="p">(</span><span class="n">h</span><span class="p">)[</span><span class="n">h</span><span class="p">]</span><span class="w">  </span><span class="c1"># the same as c("a", "b", "c")[c(1, 2, 1, 3, 1, 3)]</span>
+<span class="c1">## [1] "a" "b" "a" "c" "a" "c"</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="s">"y"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">=</span><span class="s">"z"</span><span class="p">)[</span><span class="n">h</span><span class="p">]</span><span class="w">  </span><span class="c1"># names are not used whilst indexing</span>
 <span class="c1">##   b   c   b   a   b   a</span>
-<span class="c1">## &quot;x&quot; &quot;y&quot; &quot;x&quot; &quot;z&quot; &quot;x&quot; &quot;z&quot;</span>
-<span class="nf">c</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="s">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="s">&quot;y&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">=</span><span class="s">&quot;z&quot;</span><span class="p">)[</span><span class="nf">as.character</span><span class="p">(</span><span class="n">h</span><span class="p">)]</span><span class="w">  </span><span class="c1"># names are used now</span>
+<span class="c1">## "x" "y" "x" "z" "x" "z"</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="s">"y"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">=</span><span class="s">"z"</span><span class="p">)[</span><span class="nf">as.character</span><span class="p">(</span><span class="n">h</span><span class="p">)]</span><span class="w">  </span><span class="c1"># names are used now</span>
 <span class="c1">##   a   b   a   c   a   c</span>
-<span class="c1">## &quot;z&quot; &quot;x&quot; &quot;z&quot; &quot;y&quot; &quot;z&quot; &quot;y&quot;</span>
+<span class="c1">## "z" "x" "z" "y" "z" "y"</span>
 </pre></div>
 </div>
 <p>More often than not, indexing by factors will happen
@@ -1551,25 +1551,25 @@ the underlying codes determine the positions.</p>
 leaving us slightly puzzled. In particular,
 factors look much like character vectors when they are carried
 in data frames:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">A</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;y&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;z&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">B</span><span class="o">=</span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;x&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;y&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;z&quot;</span><span class="p">))))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">df</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">A</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="s">"y"</span><span class="p">,</span><span class="w"> </span><span class="s">"z"</span><span class="p">),</span><span class="w"> </span><span class="n">B</span><span class="o">=</span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="s">"y"</span><span class="p">,</span><span class="w"> </span><span class="s">"z"</span><span class="p">))))</span>
 <span class="c1">##   A B</span>
 <span class="c1">## 1 x x</span>
 <span class="c1">## 2 y y</span>
 <span class="c1">## 3 z z</span>
-<span class="nf">class</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s">&quot;A&quot;</span><span class="p">]])</span>
-<span class="c1">## [1] &quot;character&quot;</span>
-<span class="nf">class</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s">&quot;B&quot;</span><span class="p">]])</span>
-<span class="c1">## [1] &quot;factor&quot;</span>
+<span class="nf">class</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s">"A"</span><span class="p">]])</span>
+<span class="c1">## [1] "character"</span>
+<span class="nf">class</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s">"B"</span><span class="p">]])</span>
+<span class="c1">## [1] "factor"</span>
 </pre></div>
 </div>
 </div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>Be careful when combining factors and not-factors:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;A&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="p">))</span>
-<span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;1&quot; &quot;2&quot; &quot;1&quot; &quot;C&quot;</span>
-<span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="s">&quot;C&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"B"</span><span class="p">,</span><span class="w"> </span><span class="s">"A"</span><span class="p">))</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"C"</span><span class="p">)</span>
+<span class="c1">## [1] "1" "2" "1" "C"</span>
+<span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="s">"C"</span><span class="p">))</span>
 <span class="c1">## [1] A B A C</span>
 <span class="c1">## Levels: A B C</span>
 </pre></div>
@@ -1604,9 +1604,9 @@ which removes the unused attributes.</p>
     </div><div class="proof-content">
 <p>The replacement version of the index operator does not automatically
 add new levels to the modified object:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;A&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;A&quot;</span><span class="p">))</span>
-<span class="nf">`[&lt;-`</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="s">&quot;C&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># like in x[4] &lt;- &quot;C&quot;</span>
-<span class="c1">## Warning in `[&lt;-.factor`(x, 4, value = &quot;C&quot;): invalid factor level, NA</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"B"</span><span class="p">,</span><span class="w"> </span><span class="s">"A"</span><span class="p">))</span>
+<span class="nf">`[&lt;-`</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="s">"C"</span><span class="p">)</span><span class="w">  </span><span class="c1"># like in x[4] &lt;- "C"</span>
+<span class="c1">## Warning in `[&lt;-.factor`(x, 4, value = "C"): invalid factor level, NA</span>
 <span class="c1">##     generated</span>
 <span class="c1">## [1] A    B    A    &lt;NA&gt;</span>
 <span class="c1">## Levels: A B</span>
@@ -1618,23 +1618,23 @@ add new levels to the modified object:</p>
 <h3><span class="section-number">10.3.3. </span>Ordered factors<a class="headerlink" href="#ordered-factors" title="Link to this heading">¶</a></h3>
 <p>When creating factors, we can enforce a particular ordering
 and the number of levels:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sausage&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">)</span>
-<span class="nf">factor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;eggs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sausage&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"sausage"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">)</span>
+<span class="nf">factor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"eggs"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"sausage"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">))</span>
 <span class="c1">## [1] spam    spam    bacon   sausage spam    bacon</span>
 <span class="c1">## Levels: eggs bacon sausage spam</span>
 </pre></div>
 </div>
 <p>If we want the arrangement of the levels to define a linear ordering
 relation over the set of labels, we can call:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;eggs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sausage&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">ordered</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"eggs"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"sausage"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">),</span><span class="w"> </span><span class="n">ordered</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
 <span class="c1">## [1] spam    spam    bacon   sausage spam    bacon</span>
 <span class="c1">## Levels: eggs &lt; bacon &lt; sausage &lt; spam</span>
 <span class="nf">class</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-<span class="c1">## [1] &quot;ordered&quot; &quot;factor&quot;</span>
+<span class="c1">## [1] "ordered" "factor"</span>
 </pre></div>
 </div>
 <p>It yields an ordered factor, which enables comparisons like:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="p">[</span><span class="n">f</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">]</span><span class="w">  </span><span class="c1"># what&#39;s not worse than bacon?</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="p">[</span><span class="n">f</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">]</span><span class="w">  </span><span class="c1"># what's not worse than bacon?</span>
 <span class="c1">## [1] spam    spam    bacon   sausage spam    bacon</span>
 <span class="c1">## Levels: eggs &lt; bacon &lt; sausage &lt; spam</span>
 </pre></div>
@@ -1655,7 +1655,7 @@ in functions such as
 <strong class="command">aggregate</strong> (computing aggregates within data groups),
 <strong class="command">boxplot</strong> (box-and-whisker plots for a variable
 split by a combination of factors), or <strong class="command">plot</strong> (scatter plots);
-see also Chapter 11 of <span id="id31">[<a class="reference internal" href="999-bibliography.html#id9" title="Venables, W.N., Smith, D.M., and R Development Core Team. (2026).  An Introduction to R. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-intro.html.">59</a>]</span>. For instance, formulae can be
+see also Chapter 11 of <span class="bibtex-citation" id="id31">[<a class="reference internal" href="999-bibliography.html#id9" title="Venables, W.N., Smith, D.M., and R Development Core Team. (2026).  An Introduction to R. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-intro.html.">59</a>]</span>. For instance, formulae can be
 used to describe symbolic relationships such as:</p>
 <ul class="simple">
 <li><p>“<code class="docutils literal notranslate"><span class="pre">y</span></code> as a linear combination of <code class="docutils literal notranslate"><span class="pre">x1</span></code>, <code class="docutils literal notranslate"><span class="pre">x2</span></code>, and <code class="docutils literal notranslate"><span class="pre">x3</span></code>”,</p></li>
@@ -1713,9 +1713,9 @@ that calls <strong class="command">mean</strong>).</p></li>
 <p>The specifics do not matter now. Let’s just
 consider the notation we use when the operations are chained:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># select a few rows and columns from the `iris` data frame:</span>
-<span class="n">iris_subset</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">iris</span><span class="p">[</span><span class="m">51</span><span class="o">:</span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Sepal.Width&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Petal.Length&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Species&quot;</span><span class="p">)]</span>
+<span class="n">iris_subset</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">iris</span><span class="p">[</span><span class="m">51</span><span class="o">:</span><span class="m">150</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Sepal.Width"</span><span class="p">,</span><span class="w"> </span><span class="s">"Petal.Length"</span><span class="p">,</span><span class="w"> </span><span class="s">"Species"</span><span class="p">)]</span>
 <span class="c1"># compute the averages of all variables grouped by Species:</span>
-<span class="nf">mean</span><span class="p">(</span><span class="nf">group_by</span><span class="p">(</span><span class="n">iris_subset</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Species&quot;</span><span class="p">))</span>
+<span class="nf">mean</span><span class="p">(</span><span class="nf">group_by</span><span class="p">(</span><span class="n">iris_subset</span><span class="p">,</span><span class="w"> </span><span class="s">"Species"</span><span class="p">))</span>
 <span class="c1">##      Species            x  Mean</span>
 <span class="c1">## 1 versicolor  Sepal.Width 2.770</span>
 <span class="c1">## 2 versicolor Petal.Length 4.260</span>
@@ -1750,13 +1750,13 @@ It is merely syntactic sugar for translating between the message-passing
 and function-centric notion. In a nutshell, instead of writing:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">h</span><span class="p">(</span><span class="nf">g</span><span class="p">(</span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">))</span>
 <span class="nf">mean</span><span class="p">(</span><span class="nf">square</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">y</span><span class="p">))</span>
-<span class="nf">mean</span><span class="p">(</span><span class="nf">group_by</span><span class="p">(</span><span class="n">iris_subset</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Species&quot;</span><span class="p">))</span>
+<span class="nf">mean</span><span class="p">(</span><span class="nf">group_by</span><span class="p">(</span><span class="n">iris_subset</span><span class="p">,</span><span class="w"> </span><span class="s">"Species"</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>we have the following equivalent forms:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">f</span><span class="p">()</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">h</span><span class="p">()</span>
 <span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">square</span><span class="p">()</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">mean</span><span class="p">()</span>
-<span class="n">iris_subset</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">group_by</span><span class="p">(</span><span class="s">&quot;Species&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">mean</span><span class="p">()</span>
+<span class="n">iris_subset</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">group_by</span><span class="p">(</span><span class="s">"Species"</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">mean</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Such syntax is developer-centric. It might be faster to write.
@@ -1768,7 +1768,7 @@ Those unconvinced should take note of the following.</p>
 <p>First, expressions on the right side of the pipe operator
 must always be proper calls. Therefore, the use of round brackets is
 obligatory. Thus, when passing anonymous functions, we must write:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">runif</span><span class="p">(</span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">mean</span><span class="p">((</span><span class="n">x</span><span class="o">-</span><span class="nf">mean</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">^</span><span class="m">2</span><span class="p">))()</span><span class="w">  </span><span class="c1"># note the &quot;()&quot; at the end</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">runif</span><span class="p">(</span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">mean</span><span class="p">((</span><span class="n">x</span><span class="o">-</span><span class="nf">mean</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">^</span><span class="m">2</span><span class="p">))()</span><span class="w">  </span><span class="c1"># note the "()" at the end</span>
 <span class="c1">## [1] 0.078184</span>
 </pre></div>
 </div>
@@ -1776,7 +1776,7 @@ obligatory. Thus, when passing anonymous functions, we must write:</p>
 for creating functions was introduced. We can save seven keystrokes
 and scribble “<code class="docutils literal notranslate"><span class="pre">\(...)</span> <span class="pre">expr</span></code>” instead of
 “<strong class="command">function</strong><code class="code docutils literal notranslate"><span class="pre">(...)</span> <span class="pre">expr</span></code>”.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">runif</span><span class="p">(</span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="p">(</span>\<span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">mean</span><span class="p">((</span><span class="n">x</span><span class="o">-</span><span class="nf">mean</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">^</span><span class="m">2</span><span class="p">))()</span><span class="w">  </span><span class="c1"># again: &quot;()&quot; at the end</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">runif</span><span class="p">(</span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="p">(</span>\<span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="nf">mean</span><span class="p">((</span><span class="n">x</span><span class="o">-</span><span class="nf">mean</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">^</span><span class="m">2</span><span class="p">))()</span><span class="w">  </span><span class="c1"># again: "()" at the end</span>
 <span class="c1">## [1] 0.078184</span>
 </pre></div>
 </div>
@@ -1805,9 +1805,9 @@ For instance:</p>
 </div>
 <p>Recall that `<code class="docutils literal notranslate"><span class="pre">.</span></code>` is as valid a variable name as any other one.
 Another example:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">iris</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Sepal.Width&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Petal.Length&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Species&quot;</span><span class="p">)]</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">.</span>
-<span class="n">.</span><span class="p">[</span><span class="w"> </span><span class="n">.</span><span class="p">[,</span><span class="w"> </span><span class="s">&quot;Species&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;versicolor&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;virginica&quot;</span><span class="p">),</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">.</span>
-<span class="nf">mean</span><span class="p">(</span><span class="nf">group_by</span><span class="p">(</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Species&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">iris</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Sepal.Width"</span><span class="p">,</span><span class="w"> </span><span class="s">"Petal.Length"</span><span class="p">,</span><span class="w"> </span><span class="s">"Species"</span><span class="p">)]</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">.</span>
+<span class="n">.</span><span class="p">[</span><span class="w"> </span><span class="n">.</span><span class="p">[,</span><span class="w"> </span><span class="s">"Species"</span><span class="p">]</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"versicolor"</span><span class="p">,</span><span class="w"> </span><span class="s">"virginica"</span><span class="p">),</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">.</span>
+<span class="nf">mean</span><span class="p">(</span><span class="nf">group_by</span><span class="p">(</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="s">"Species"</span><span class="p">))</span>
 <span class="c1">##      Species            x  Mean</span>
 <span class="c1">## 1 versicolor  Sepal.Width 2.770</span>
 <span class="c1">## 2 versicolor Petal.Length 4.260</span>
@@ -1841,17 +1841,17 @@ and something must be done about it!”. The truth is that it had not
 had to, but with high probability, it would have anyway
 in one way or another.</p>
 <p>And so the fourth version of the S language was introduced in 1998
-(see <span id="id38">[<a class="reference internal" href="999-bibliography.html#id51" title="Chambers, J.M. (1998).  Programming with Data. A Guide to the S Language. Springer.">10</a>]</span>). It brought a new object-orientated system,
+(see <span class="bibtex-citation" id="id38">[<a class="reference internal" href="999-bibliography.html#id51" title="Chambers, J.M. (1998).  Programming with Data. A Guide to the S Language. Springer.">10</a>]</span>). It brought a new object-orientated system,
 which we are used to referring to as S4.
 Its R version is defined by the <strong class="program">methods</strong> package.
 Below we discuss it briefly. For more details, see
 <strong class="command">help</strong><code class="code docutils literal notranslate"><span class="pre">(&quot;Classes_Details&quot;)</span></code> and <strong class="command">help</strong><code class="code docutils literal notranslate"><span class="pre">(&quot;Methods_Details&quot;)</span></code> as well as
-<span id="id39">[<a class="reference internal" href="999-bibliography.html#id19" title="Chambers, J.M. (2008).  Software for Data Analysis. Programming with R. Springer.">11</a>]</span> and <span id="id40">[<a class="reference internal" href="999-bibliography.html#id21" title="Chambers, J.M. (2016).  Extending R. Chapman &amp; Hall.">12</a>]</span>.</p>
+<span class="bibtex-citation" id="id39">[<a class="reference internal" href="999-bibliography.html#id19" title="Chambers, J.M. (2008).  Software for Data Analysis. Programming with R. Springer.">11</a>]</span> and <span class="bibtex-citation" id="id40">[<a class="reference internal" href="999-bibliography.html#id21" title="Chambers, J.M. (2016).  Extending R. Chapman &amp; Hall.">12</a>]</span>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>(*)
 S4 was loosely inspired by the Common Lisp Object System
-(with its <code class="docutils literal notranslate"><span class="pre">defclass</span></code>, <code class="docutils literal notranslate"><span class="pre">defmethod</span></code>, etc.; see, e.g., <span id="id41">[<a class="reference internal" href="999-bibliography.html#id7" title="DeMichiel, L.G. and Gabriel, R.P. (1987).  The Common Lisp Object System: An overview. ECOOP. URL: https://www.dreamsongs.com/Files/ECOOP.pdf.">21</a>]</span>).
+(with its <code class="docutils literal notranslate"><span class="pre">defclass</span></code>, <code class="docutils literal notranslate"><span class="pre">defmethod</span></code>, etc.; see, e.g., <span class="bibtex-citation" id="id41">[<a class="reference internal" href="999-bibliography.html#id7" title="DeMichiel, L.G. and Gabriel, R.P. (1987).  The Common Lisp Object System: An overview. ECOOP. URL: https://www.dreamsongs.com/Files/ECOOP.pdf.">21</a>]</span>).
 In the current author’s opinion, the S4 system is somewhat of
 an afterthought. Due to appendages like this, R seems like a patchwork
 language. Suffice it to say that it was not the last attempt to introduce
@@ -1874,8 +1874,8 @@ mentioned in <strong class="command">help</strong><code class="code docutils lit
 <h3><span class="section-number">10.5.1. </span>Defining S4 classes<a class="headerlink" href="#defining-s4-classes" title="Link to this heading">¶</a></h3>
 <p>An S4 class can be formally registered through a call to <strong class="command">setClass</strong>.
 For instance:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="s">&quot;methods&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># in the case where it is not auto-loaded</span>
-<span class="nf">setClass</span><span class="p">(</span><span class="s">&quot;qualitative&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">slots</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s">&quot;integer&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="s">&quot;character&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="s">"methods"</span><span class="p">)</span><span class="w">  </span><span class="c1"># in the case where it is not auto-loaded</span>
+<span class="nf">setClass</span><span class="p">(</span><span class="s">"qualitative"</span><span class="p">,</span><span class="w"> </span><span class="n">slots</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s">"integer"</span><span class="p">,</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="s">"character"</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>We defined a class named <code class="docutils literal notranslate"><span class="pre">qualitative</span></code> (similarity to
@@ -1885,23 +1885,23 @@ vectors, respectively. This notation is already outlandish.
 There is no assignment suggesting that we have introduced something novel.</p>
 <p>An object of the above class can be instantiated
 by calling <strong class="command">new</strong>:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="s">&quot;qualitative&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">1L</span><span class="p">,</span><span class="w"> </span><span class="m">2L</span><span class="p">,</span><span class="w"> </span><span class="m">2L</span><span class="p">,</span><span class="w"> </span><span class="m">1L</span><span class="p">,</span><span class="w"> </span><span class="m">1L</span><span class="p">),</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="s">"qualitative"</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">1L</span><span class="p">,</span><span class="w"> </span><span class="m">2L</span><span class="p">,</span><span class="w"> </span><span class="m">2L</span><span class="p">,</span><span class="w"> </span><span class="m">1L</span><span class="p">,</span><span class="w"> </span><span class="m">1L</span><span class="p">),</span><span class="w"> </span><span class="n">levels</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">))</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
-<span class="c1">## An object of class &quot;qualitative&quot;</span>
-<span class="c1">## Slot &quot;data&quot;:</span>
+<span class="c1">## An object of class "qualitative"</span>
+<span class="c1">## Slot "data":</span>
 <span class="c1">## [1] 1 2 2 1 1</span>
 <span class="c1">##</span>
-<span class="c1">## Slot &quot;levels&quot;:</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot;</span>
+<span class="c1">## Slot "levels":</span>
+<span class="c1">## [1] "a" "b"</span>
 </pre></div>
 </div>
 <p>That <code class="docutils literal notranslate"><span class="pre">z</span></code> is of this class can be verified by calling <strong class="command">is</strong>.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">is</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;qualitative&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">is</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="s">"qualitative"</span><span class="p">)</span>
 <span class="c1">## [1] TRUE</span>
-<span class="nf">class</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w">  </span><span class="c1"># also: attr(z, &quot;class&quot;)</span>
-<span class="c1">## [1] &quot;qualitative&quot;</span>
-<span class="c1">## attr(,&quot;package&quot;)</span>
-<span class="c1">## [1] &quot;.GlobalEnv&quot;</span>
+<span class="nf">class</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w">  </span><span class="c1"># also: attr(z, "class")</span>
+<span class="c1">## [1] "qualitative"</span>
+<span class="c1">## attr(,"package")</span>
+<span class="c1">## [1] ".GlobalEnv"</span>
 </pre></div>
 </div>
 <div class="admonition important">
@@ -1914,10 +1914,10 @@ new S4 classes.</p>
 <p class="admonition-title">Note</p>
 <p>S4 objects are marked as being of the following basic type:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">typeof</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
-<span class="c1">## [1] &quot;S4&quot;</span>
+<span class="c1">## [1] "S4"</span>
 </pre></div>
 </div>
-<p>See Section 1.12 of <span id="id42">[<a class="reference internal" href="999-bibliography.html#id13" title="R Development Core Team. (2026).  R Internals. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-ints.html.">69</a>]</span> for technical details on how they are
+<p>See Section 1.12 of <span class="bibtex-citation" id="id42">[<a class="reference internal" href="999-bibliography.html#id13" title="R Development Core Team. (2026).  R Internals. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-ints.html.">69</a>]</span> for technical details on how they are
 internally represented. In particular, in our case, all the slots are simply
 stored as object attributes:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attributes</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
@@ -1925,12 +1925,12 @@ stored as object attributes:</p>
 <span class="c1">## [1] 1 2 2 1 1</span>
 <span class="c1">##</span>
 <span class="c1">## $levels</span>
-<span class="c1">## [1] &quot;a&quot; &quot;b&quot;</span>
+<span class="c1">## [1] "a" "b"</span>
 <span class="c1">##</span>
 <span class="c1">## $class</span>
-<span class="c1">## [1] &quot;qualitative&quot;</span>
-<span class="c1">## attr(,&quot;package&quot;)</span>
-<span class="c1">## [1] &quot;.GlobalEnv&quot;</span>
+<span class="c1">## [1] "qualitative"</span>
+<span class="c1">## attr(,"package")</span>
+<span class="c1">## [1] ".GlobalEnv"</span>
 </pre></div>
 </div>
 </div>
@@ -1939,20 +1939,20 @@ stored as object attributes:</p>
 <h3><span class="section-number">10.5.2. </span>Accessing slots<a class="headerlink" href="#accessing-slots" title="Link to this heading">¶</a></h3>
 <p>Reading or writing slot contents can be done via the `<strong class="command">&#64;</strong>`
 operator and the <strong class="command">slot</strong> function or their replacement versions.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">z</span><span class="o">@</span><span class="n">data</span><span class="w">  </span><span class="c1"># or slot(z, &quot;data&quot;)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">z</span><span class="o">@</span><span class="n">data</span><span class="w">  </span><span class="c1"># or slot(z, "data")</span>
 <span class="c1">## [1] 1 2 2 1 1</span>
-<span class="n">z</span><span class="o">@</span><span class="n">levels</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;A&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;B&quot;</span><span class="p">)</span>
+<span class="n">z</span><span class="o">@</span><span class="n">levels</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"B"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The `<strong class="command">&#64;</strong>` operator can only be used on S4 objects,
 and some sanity checks are automatically performed:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">z</span><span class="o">@</span><span class="n">unknown</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam&quot;</span>
-<span class="c1">## Error: ! &#39;unknown&#39; is not a slot in class &quot;qualitative&quot;</span>
-<span class="n">z</span><span class="o">@</span><span class="n">data</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam&quot;</span>
-<span class="c1">## Error: ! assignment of an object of class &quot;character&quot; is not valid for</span>
-<span class="c1">##     @&#39;data&#39; in an object of class &quot;qualitative&quot;; is(value, &quot;integer&quot;) is</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">z</span><span class="o">@</span><span class="n">unknown</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam"</span>
+<span class="c1">## Error: ! 'unknown' is not a slot in class "qualitative"</span>
+<span class="n">z</span><span class="o">@</span><span class="n">data</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam"</span>
+<span class="c1">## Error: ! assignment of an object of class "character" is not valid for</span>
+<span class="c1">##     @'data' in an object of class "qualitative"; is(value, "integer") is</span>
 <span class="c1">##     not TRUE</span>
 </pre></div>
 </div>
@@ -1969,8 +1969,8 @@ well-known <strong class="command">as.character</strong> generic.
 Instead of defining <strong class="command">as.character.qualitative</strong>,
 we need to register a new routine with <strong class="command">setMethod</strong>.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setMethod</span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;as.character&quot;</span><span class="p">,</span><span class="w">     </span><span class="c1"># name of the generic</span>
-<span class="w">    </span><span class="s">&quot;qualitative&quot;</span><span class="p">,</span><span class="w">      </span><span class="c1"># class of 1st arg; or: signature=c(x=&quot;qualitative&quot;)</span>
+<span class="w">    </span><span class="s">"as.character"</span><span class="p">,</span><span class="w">     </span><span class="c1"># name of the generic</span>
+<span class="w">    </span><span class="s">"qualitative"</span><span class="p">,</span><span class="w">      </span><span class="c1"># class of 1st arg; or: signature=c(x="qualitative")</span>
 <span class="w">    </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span><span class="w">    </span><span class="c1"># method definition</span>
 <span class="w">        </span><span class="n">x</span><span class="o">@</span><span class="n">levels</span><span class="p">[</span><span class="n">x</span><span class="o">@</span><span class="n">data</span><span class="p">]</span>
 <span class="p">)</span>
@@ -1978,34 +1978,34 @@ we need to register a new routine with <strong class="command">setMethod</strong
 </div>
 <p>Testing:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">as.character</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
-<span class="c1">## [1] &quot;A&quot; &quot;B&quot; &quot;B&quot; &quot;A&quot; &quot;A&quot;</span>
+<span class="c1">## [1] "A" "B" "B" "A" "A"</span>
 </pre></div>
 </div>
 <p><strong class="command">show</strong> is the S4 counterpart of <strong class="command">print</strong>:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setMethod</span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;show&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s">&quot;qualitative&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"show"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"qualitative"</span><span class="p">,</span>
 <span class="w">    </span><span class="kr">function</span><span class="p">(</span><span class="n">object</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.character</span><span class="p">(</span><span class="n">object</span><span class="p">)</span>
 <span class="w">        </span><span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># calls `print.default`</span>
-<span class="w">        </span><span class="nf">cat</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">&quot;Categories: %s\n&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nf">paste</span><span class="p">(</span><span class="n">object</span><span class="o">@</span><span class="n">levels</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&quot;, &quot;</span><span class="p">)))</span>
+<span class="w">        </span><span class="nf">cat</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"Categories: %s\n"</span><span class="p">,</span>
+<span class="w">            </span><span class="nf">paste</span><span class="p">(</span><span class="n">object</span><span class="o">@</span><span class="n">levels</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">", "</span><span class="p">)))</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 <p>Interestingly, it is involved automatically on a call to <strong class="command">print</strong>:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w">  </span><span class="c1"># calls `show` for `qualitative`</span>
-<span class="c1">## [1] &quot;A&quot; &quot;B&quot; &quot;B&quot; &quot;A&quot; &quot;A&quot;</span>
+<span class="c1">## [1] "A" "B" "B" "A" "A"</span>
 <span class="c1">## Categories: A, B</span>
 </pre></div>
 </div>
 <p>Methods that dispatch on the type of multiple arguments
 are also possible. For example:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setMethod</span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;split&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s">&quot;ANY&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="o">=</span><span class="s">&quot;qualitative&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="s">"split"</span><span class="p">,</span>
+<span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s">"ANY"</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="o">=</span><span class="s">"qualitative"</span><span class="p">),</span>
 <span class="w">    </span><span class="kr">function</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">drop</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
 <span class="w">        </span><span class="nf">split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="nf">as.character</span><span class="p">(</span><span class="n">f</span><span class="p">),</span><span class="w"> </span><span class="n">drop</span><span class="o">=</span><span class="n">drop</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
 <span class="p">)</span>
@@ -2015,8 +2015,8 @@ are also possible. For example:</p>
 Moreover, here is its version tailored for matrices
 (see <a class="reference internal" href="230-matrix.html#chap-matrix"><span class="std std-numref">Chapter 11</span></a>).</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setMethod</span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;split&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s">&quot;matrix&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="o">=</span><span class="s">&quot;qualitative&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="s">"split"</span><span class="p">,</span>
+<span class="w">    </span><span class="nf">c</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s">"matrix"</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="o">=</span><span class="s">"qualitative"</span><span class="p">),</span>
 <span class="w">    </span><span class="kr">function</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">drop</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">)</span>
 <span class="w">        </span><span class="nf">lapply</span><span class="p">(</span>
 <span class="w">            </span><span class="nf">split</span><span class="p">(</span><span class="nf">seq_len</span><span class="p">(</span><span class="nf">NROW</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">drop</span><span class="o">=</span><span class="n">drop</span><span class="p">,</span><span class="w"> </span><span class="kc">...</span><span class="p">),</span><span class="w">  </span><span class="c1"># calls the above</span>
@@ -2058,8 +2058,8 @@ Moreover, here is its version tailored for matrices
 <p>We can also overload the <strong class="command">initialize</strong> method,
 which is automatically called by <strong class="command">new</strong>:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setMethod</span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;initialize&quot;</span><span class="p">,</span><span class="w">   </span><span class="c1"># note the American spelling</span>
-<span class="w">    </span><span class="s">&quot;qualitative&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"initialize"</span><span class="p">,</span><span class="w">   </span><span class="c1"># note the American spelling</span>
+<span class="w">    </span><span class="s">"qualitative"</span><span class="p">,</span>
 <span class="w">    </span><span class="kr">function</span><span class="p">(</span><span class="n">.Object</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span><span class="w">  </span><span class="c1"># the method itself</span>
 <span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">is.character</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
@@ -2076,9 +2076,9 @@ which is automatically called by <strong class="command">new</strong>:</p>
 </div>
 <p>This constructor yields instances of the class <code class="docutils literal notranslate"><span class="pre">qualitative</span></code>
 based on an object coercible to a character vector. For example:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">w</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="s">&quot;qualitative&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;d&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">w</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="s">"qualitative"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"d"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">))</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-<span class="c1">## [1] &quot;a&quot; &quot;c&quot; &quot;a&quot; &quot;a&quot; &quot;d&quot; &quot;c&quot;</span>
+<span class="c1">## [1] "a" "c" "a" "a" "d" "c"</span>
 <span class="c1">## Categories: a, c, d</span>
 </pre></div>
 </div>
@@ -2093,20 +2093,20 @@ based on an object coercible to a character vector. For example:</p>
 <section id="inheritance">
 <h3><span class="section-number">10.5.5. </span>Inheritance<a class="headerlink" href="#inheritance" title="Link to this heading">¶</a></h3>
 <p>New S4 classes can be derived from existing ones. For instance:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setClass</span><span class="p">(</span><span class="s">&quot;binary&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">contains</span><span class="o">=</span><span class="s">&quot;qualitative&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setClass</span><span class="p">(</span><span class="s">"binary"</span><span class="p">,</span><span class="w"> </span><span class="n">contains</span><span class="o">=</span><span class="s">"qualitative"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>It is a child class that inherits all slots from its parent.
 We can overload its initialisation method:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">setMethod</span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;initialize&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s">&quot;binary&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"initialize"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"binary"</span><span class="p">,</span>
 <span class="w">    </span><span class="kr">function</span><span class="p">(</span><span class="n">.Object</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">is.logical</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 <span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.logical</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.character</span><span class="p">(</span><span class="nf">as.integer</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="w">        </span><span class="n">xu</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;0&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">xu</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"0"</span><span class="p">,</span><span class="w"> </span><span class="s">"1"</span><span class="p">)</span>
 <span class="w">        </span><span class="n">.Object</span><span class="o">@</span><span class="n">data</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">xu</span><span class="p">)</span>
 <span class="w">        </span><span class="n">.Object</span><span class="o">@</span><span class="n">levels</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">xu</span>
 <span class="w">        </span><span class="n">.Object</span>
@@ -2115,8 +2115,8 @@ We can overload its initialisation method:</p>
 </pre></div>
 </div>
 <p>Testing:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">new</span><span class="p">(</span><span class="s">&quot;binary&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span>
-<span class="c1">## [1] &quot;1&quot; &quot;0&quot; &quot;1&quot; &quot;0&quot; NA  &quot;1&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">new</span><span class="p">(</span><span class="s">"binary"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span>
+<span class="c1">## [1] "1" "0" "1" "0" NA  "1"</span>
 <span class="c1">## Categories: 0, 1</span>
 </pre></div>
 </div>
@@ -2154,7 +2154,7 @@ is <code class="docutils literal notranslate"><span class="pre">x[f]</span></cod
         
     </div><div class="proof-content">
 <p>A user calls:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="o">=</span><span class="s">&quot;red&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ylim</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span><span class="w"> </span><span class="n">log</span><span class="o">=</span><span class="s">&quot;y&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="o">=</span><span class="s">"red"</span><span class="p">,</span><span class="w"> </span><span class="n">ylim</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span><span class="w"> </span><span class="n">log</span><span class="o">=</span><span class="s">"y"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>where <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> are numeric vectors. Consult <strong class="command">help</strong><code class="code docutils literal notranslate"><span class="pre">(&quot;plot&quot;)</span></code>
@@ -2167,10 +2167,10 @@ Was that straightforward?</p>
         
     </div><div class="proof-content">
 <p>Explain why the two following calls return significantly different results.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">c</span><span class="p">(</span><span class="nf">Sys.Date</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;1970-01-01&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;2026-07-30&quot; &quot;1970-01-01&quot;</span>
-<span class="nf">c</span><span class="p">(</span><span class="s">&quot;1970-01-01&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">Sys.Date</span><span class="p">())</span>
-<span class="c1">## [1] &quot;1970-01-01&quot; &quot;20664&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">c</span><span class="p">(</span><span class="nf">Sys.Date</span><span class="p">(),</span><span class="w"> </span><span class="s">"1970-01-01"</span><span class="p">)</span>
+<span class="c1">## [1] "2026-11-30" "1970-01-01"</span>
+<span class="nf">c</span><span class="p">(</span><span class="s">"1970-01-01"</span><span class="p">,</span><span class="w"> </span><span class="nf">Sys.Date</span><span class="p">())</span>
+<span class="c1">## [1] "1970-01-01" "20787"</span>
 </pre></div>
 </div>
 <p>Propose a workaround.</p>
@@ -2191,7 +2191,7 @@ for our example <code class="docutils literal notranslate"><span class="pre">cat
 <p>(*) Write an R package that defines S3 class <code class="docutils literal notranslate"><span class="pre">categorical</span></code>.
 Add a few methods for this class.
 Note the need to use the <code class="docutils literal notranslate"><span class="pre">S3method</span></code> directive
-in the <code class="file docutils literal notranslate"><span class="pre">NAMESPACE</span></code> file; see <span id="id43">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>.</p>
+in the <code class="file docutils literal notranslate"><span class="pre">NAMESPACE</span></code> file; see <span class="bibtex-citation" id="id43">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>.</p>
 </div></div><div class="proof proof-type-exercise" id="id77">
 
     <div class="proof-title">
@@ -2281,7 +2281,7 @@ and other ones proposed by third-party packages.</p>
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">3</a><span class="fn-bracket">]</span></span>
 <p>Their list is hardcoded at the C language level;
 see the list of <code class="docutils literal notranslate"><span class="pre">SEXPTYPE</span></code>s in <a class="reference internal" href="310-compiled.html#tab-sexp-types"><span class="std std-numref">Table 14.1</span></a> and
-<span id="id5">[<a class="reference internal" href="999-bibliography.html#id13" title="R Development Core Team. (2026).  R Internals. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-ints.html.">69</a>]</span>.</p>
+<span class="bibtex-citation" id="id5">[<a class="reference internal" href="999-bibliography.html#id13" title="R Development Core Team. (2026).  R Internals. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-ints.html.">69</a>]</span>.</p>
 </aside>
 <aside class="footnote brackets" id="footexternalptr" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">4</a><span class="fn-bracket">]</span></span>
@@ -2312,7 +2312,7 @@ Before dispatching to a particular method,
 it creates a couple of hidden variables which give more detail
 on the operation conveyed, e.g., `<code class="docutils literal notranslate"><span class="pre">.Generic</span></code>` or
 `<code class="docutils literal notranslate"><span class="pre">.Class</span></code>`; see <strong class="command">help</strong><code class="code docutils literal notranslate"><span class="pre">(&quot;UseMethod&quot;)</span></code> and
-Section 5 of <span id="id12">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span>.</p>
+Section 5 of <span class="bibtex-citation" id="id12">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span>.</p>
 </aside>
 <aside class="footnote brackets" id="foots3consistency" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">8</a><span class="fn-bracket">]</span></span>
@@ -2434,7 +2434,7 @@ As an exercise, check out its source code.</p>
 </aside>
 <aside class="footnote brackets" id="footfactorint" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id27">22</a><span class="fn-bracket">]</span></span>
-<p><span id="id28">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span> states: <em>Factors are currently
+<p><span class="bibtex-citation" id="id28">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span> states: <em>Factors are currently
 implemented using an integer
 array to specify the actual levels and a second array of names that are
 mapped to the integers. Rather unfortunately users often make use of the
@@ -2551,7 +2551,7 @@ This would be beautiful, but it is not the case in R.</p>
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T15:11:17+0200.
+              Last updated on 2026-11-30T10:46:15+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -2612,8 +2612,8 @@ This would be beautiful, but it is not the case in R.</p>
     </aside>
   </div>
 </div><script src="../_static/documentation_options.js?v=e562d664"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/proof.js"></script>
     <script src="../_static/katex.min.js?v=5cc8ed51"></script>

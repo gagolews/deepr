@@ -29,10 +29,10 @@
         <link rel="canonical" href="https://deepr.gagolewski.com/chapter/210-design.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/deepr.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/deepr.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/deepr.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>9. Designing functions - Deep R Programming</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
     <link rel="stylesheet" type="text/css" href="../_static/katex-math.css?v=05624691" />
@@ -330,7 +330,7 @@ Refer to the <a class="reference internal" href="000-preface.html#chap-preface">
 <a class="reference external" href="https://github.com/gagolews/deepr">bug/typo reports/fixes</a>
 are appreciated. Make sure to check out
 <a class="reference external" href="https://datawranglingpy.gagolewski.com/"><em>Minimalist Data Wrangling with Python</em></a>
-<span id="id1">[<a class="reference internal" href="999-bibliography.html#id3" title="Gagolewski, M. (2026).  Minimalist Data Wrangling with Python. URL: https://datawranglingpy.gagolewski.com/, DOI: 10.5281/zenodo.6451068.">28</a>]</span>, too.</em></p>
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="999-bibliography.html#id3" title="Gagolewski, M. (2026).  Minimalist Data Wrangling with Python. URL: https://datawranglingpy.gagolewski.com/, DOI: 10.5281/zenodo.6451068.">28</a>]</span>, too.</em></p>
 </div></blockquote>
 <p>In <a class="reference internal" href="170-function.html#chap-function"><span class="std std-numref">Chapter 7</span></a>, we learnt how to compose simple functions.
 This skill is vital to enforcing the good development practice
@@ -460,7 +460,7 @@ determined programmatically.</p>
 with regard to our being flexible and open-minded:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">round_rand</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="m">42</span><span class="p">,</span><span class="w"> </span><span class="m">63</span><span class="p">,</span><span class="w"> </span><span class="m">30</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w">  </span><span class="c1"># n=length(c(...))</span>
 <span class="c1">## [1] 0.7 0.6 0.1 0.9</span>
-<span class="nf">round_rand</span><span class="p">(</span><span class="s">&quot;4&quot;</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w">  </span><span class="c1"># n=as.numeric(&quot;4&quot;)</span>
+<span class="nf">round_rand</span><span class="p">(</span><span class="s">"4"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w">  </span><span class="c1"># n=as.numeric("4")</span>
 <span class="c1">## [1] 0.2 0.0 0.3 1.0</span>
 </pre></div>
 </div>
@@ -469,7 +469,7 @@ that are hard to diagnose.</p>
 <p>Also, note the not so informative error messages in cases like:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">round_rand</span><span class="p">(</span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
 <span class="c1">## Error in `runif()`: ! invalid arguments</span>
-<span class="nf">round_rand</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p">)</span>
+<span class="nf">round_rand</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="s">"1"</span><span class="p">)</span>
 <span class="c1">## Error in `round()`: ! non-numeric argument to mathematical function</span>
 </pre></div>
 </div>
@@ -483,9 +483,9 @@ enjoyment of our expectations about a function’s arguments
 A call to <strong class="command">stopifnot</strong><code class="code docutils literal notranslate"><span class="pre">(cond1,</span> <span class="pre">cond2,</span> <span class="pre">...)</span></code>
 is more or less equivalent to:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="nf">is.logical</span><span class="p">(</span><span class="n">cond1</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nf">any</span><span class="p">(</span><span class="nf">is.na</span><span class="p">(</span><span class="n">cond1</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="n">cond1</span><span class="p">)))</span>
-<span class="w">    </span><span class="nf">stop</span><span class="p">(</span><span class="s">&quot;`cond1` are not all TRUE&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">stop</span><span class="p">(</span><span class="s">"`cond1` are not all TRUE"</span><span class="p">)</span>
 <span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="nf">is.logical</span><span class="p">(</span><span class="n">cond2</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nf">any</span><span class="p">(</span><span class="nf">is.na</span><span class="p">(</span><span class="n">cond2</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="n">cond2</span><span class="p">)))</span>
-<span class="w">    </span><span class="nf">stop</span><span class="p">(</span><span class="s">&quot;`cond2` are not all TRUE&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">stop</span><span class="p">(</span><span class="s">"`cond2` are not all TRUE"</span><span class="p">)</span>
 <span class="kc">...</span>
 </pre></div>
 </div>
@@ -515,7 +515,7 @@ nothing happens. We can move on with certainty.</p>
 <span class="c1">## [1] 0.7 0.7 0.5 0.6 0.3</span>
 <span class="nf">round_rand2</span><span class="p">(</span><span class="m">5.4</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
 <span class="c1">## Error in `round_rand2()`: ! n == floor(n) is not TRUE</span>
-<span class="nf">round_rand2</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="p">)</span>
+<span class="nf">round_rand2</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="s">"1"</span><span class="p">)</span>
 <span class="c1">## Error in `round_rand2()`: ! is.numeric(d) is not TRUE</span>
 </pre></div>
 </div>
@@ -533,7 +533,7 @@ yet still foolproof argument checking like:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">is.numeric</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
 <span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 <span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nf">warning</span><span class="p">(</span><span class="s">&quot;only the first element will be used&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">warning</span><span class="p">(</span><span class="s">"only the first element will be used"</span><span class="p">)</span>
 <span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">n</span><span class="p">[</span><span class="m">1</span><span class="p">]</span>
 <span class="p">}</span>
 <span class="n">n</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">floor</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
@@ -651,8 +651,8 @@ itself, preferably with a warning).</p></li>
 <span class="c1">## [1] 1 2 4 5</span>
 <span class="n">stringi</span><span class="o">::</span><span class="nf">stri_list2matrix</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="o">:</span><span class="m">4</span><span class="p">))</span><span class="w">  </span><span class="c1"># fills the gaps with NAs</span>
 <span class="c1">##      [,1] [,2]</span>
-<span class="c1">## [1,] &quot;1&quot;  &quot;3&quot;</span>
-<span class="c1">## [2,] NA   &quot;4&quot;</span>
+<span class="c1">## [1,] "1"  "3"</span>
+<span class="c1">## [2,] NA   "4"</span>
 </pre></div>
 </div>
 <p>Ideally, a function is expected to perform one (and only one)
@@ -716,7 +716,7 @@ will be suppressed. Compare the following:</p>
 <p>Definitions of frequently-used functions or datasets can be emplaced
 in separate source files (.R extension) for further reference.
 Such code banks can be executed by calling:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">source</span><span class="p">(</span><span class="s">&quot;path_to_file.R&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">source</span><span class="p">(</span><span class="s">"path_to_file.R"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="proof proof-type-exercise" id="id27">
@@ -765,7 +765,7 @@ at least all the exported objects (<a class="reference internal" href="#sec-doc-
 <li><p><code class="file docutils literal notranslate"><span class="pre">tests</span></code> – optional; tests to run on the package check
 (<a class="reference internal" href="#sec-testing"><span class="std std-numref">Section 9.2.4.2</span></a>).</p></li>
 </ul>
-<p>See Section 1 of <em>Writing R Extensions</em> <span id="id5">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> for more
+<p>See Section 1 of <em>Writing R Extensions</em> <span class="bibtex-citation" id="id5">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> for more
 details and other options. We do not need to repeat
 the information from the official manual
 as all readers can read it themselves.</p>
@@ -782,13 +782,13 @@ available for download from <a class="reference external" href="https://github.c
 <h4><span class="section-number">9.2.2.2. </span>Building and installing (*)<a class="headerlink" href="#building-and-installing" title="Link to this heading">¶</a></h4>
 <p>Recall from <a class="reference internal" href="170-function.html#sec-src-package"><span class="std std-numref">Section 7.3.1.2</span></a> that
 a source package can be built and installed by calling:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;pkg_directory&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">repos</span><span class="o">=</span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">&quot;source&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"pkg_directory"</span><span class="p">,</span><span class="w"> </span><span class="n">repos</span><span class="o">=</span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="o">=</span><span class="s">"source"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Then it can be used as any other R package (<a class="reference internal" href="170-function.html#sec-packages"><span class="std std-numref">Section 7.3.1</span></a>).
 In particular, it can be loaded and attached to the search
 path (<a class="reference internal" href="330-environment.html#sec-attach"><span class="std std-numref">Section 16.2.6</span></a>) via a call to:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="s">&quot;pkg&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="s">"pkg"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>All the exported objects mentioned in its <code class="docutils literal notranslate"><span class="pre">NAMESPACE</span></code> file
@@ -801,7 +801,7 @@ are now available to the user; see also <a class="reference internal" href="330-
     </div><div class="proof-content">
 <p>Create a package <strong class="program">mypkg</strong> with the solutions
 to the exercises listed in the previous chapter.
-When in doubt, refer to the official manual <span id="id6">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>.</p>
+When in doubt, refer to the official manual <span class="bibtex-citation" id="id6">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>.</p>
 </div></div><div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>(*)
@@ -834,7 +834,7 @@ All exported objects (e.g., functions) should be described clearly.
 Additional topics can be covered, too.
 Documentation files use a LaTeX-like syntax, which looks obscure
 to an untrained eye. The relevant commands are explained in very detail
-in Section 2 of <span id="id7">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>.
+in Section 2 of <span class="bibtex-citation" id="id7">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>.
 During the package installation, the .Rd files are converted to various
 output formats, e.g., HTML or plain text, and displayed on a call to
 the well-known <strong class="command">help</strong> function.</p>
@@ -882,20 +882,20 @@ in the current directory:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1">#!/bin/env -S Rscript --vanilla</span>
 
 <span class="n">argv</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">commandArgs</span><span class="p">(</span><span class="n">trailingOnly</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
-<span class="nf">cat</span><span class="p">(</span><span class="s">&quot;commandArgs:\n&quot;</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"commandArgs:\n"</span><span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
 
 <span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">length</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;Usage: testfiles file1 file2 ...\n&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">q</span><span class="p">(</span><span class="n">save</span><span class="o">=</span><span class="s">&quot;no&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="m">1</span><span class="p">)</span><span class="w">  </span><span class="c1"># exit with code 1</span>
+<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">"Usage: testfiles file1 file2 ...\n"</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">q</span><span class="p">(</span><span class="n">save</span><span class="o">=</span><span class="s">"no"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="m">1</span><span class="p">)</span><span class="w">  </span><span class="c1"># exit with code 1</span>
 <span class="p">}</span>
 
 <span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">all</span><span class="p">(</span><span class="nf">file.exists</span><span class="p">(</span><span class="n">argv</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;Some files do not exist.\n&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">q</span><span class="p">(</span><span class="n">save</span><span class="o">=</span><span class="s">&quot;no&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="m">2</span><span class="p">)</span><span class="w">  </span><span class="c1"># exit with code 2</span>
+<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">"Some files do not exist.\n"</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">q</span><span class="p">(</span><span class="n">save</span><span class="o">=</span><span class="s">"no"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="o">=</span><span class="m">2</span><span class="p">)</span><span class="w">  </span><span class="c1"># exit with code 2</span>
 <span class="p">}</span>
 
-<span class="nf">cat</span><span class="p">(</span><span class="s">&quot;All files exist.\n&quot;</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"All files exist.\n"</span><span class="p">)</span>
 
 <span class="c1"># exits with code 0 (success)</span>
 </pre></div>
@@ -909,11 +909,11 @@ in the current directory:</p>
 <span class="c1">## Usage: testfiles file1 file2 ...</span>
 ./testfiles<span class="w"> </span>spanish_inquisition
 <span class="c1">## commandArgs:</span>
-<span class="c1">## [1] &quot;spanish_inquisition&quot;</span>
+<span class="c1">## [1] "spanish_inquisition"</span>
 <span class="c1">## Some files do not exist.</span>
 ./testfiles<span class="w"> </span>spam<span class="w"> </span>bacon<span class="w"> </span>eggs<span class="w"> </span>spam
 <span class="c1">## commandArgs:</span>
-<span class="c1">## [1] &quot;spam&quot;  &quot;bacon&quot; &quot;eggs&quot;  &quot;spam&quot;</span>
+<span class="c1">## [1] "spam"  "bacon" "eggs"  "spam"</span>
 <span class="c1">## All files exist.</span>
 </pre></div>
 </div>
@@ -1009,7 +1009,7 @@ on <strong class="command">stopifnot</strong> is powerful enough.</p>
         
     </div><div class="proof-content">
 <p>(*)
-Consult the <em>Writing R Extensions</em> manual <span id="id8">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>
+Consult the <em>Writing R Extensions</em> manual <span class="bibtex-citation" id="id8">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>
 about where and how to include unit tests
 in your example package.</p>
 </div></div><div class="admonition note">
@@ -1030,7 +1030,7 @@ checking the package on various platforms.</p>
 <section id="debugging">
 <h4><span class="section-number">9.2.4.3. </span>Debugging<a class="headerlink" href="#debugging" title="Link to this heading">¶</a></h4>
 <p>R has an interactive debugger; see the <strong class="command">browser</strong> function
-and Section 9 of <span id="id9">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span> for more details.
+and Section 9 of <span class="bibtex-citation" id="id9">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span> for more details.
 Some IDEs (e.g., <strong class="program">RStudio</strong>) also support this feature; see
 their corresponding documentation.</p>
 <p>However, for all his life, the current author has been debugging his
@@ -1088,16 +1088,16 @@ accessor to a single element in a named list<a class="footnote-reference bracket
 If a <code class="docutils literal notranslate"><span class="pre">label</span></code> is a syntactically valid name, then <code class="docutils literal notranslate"><span class="pre">x$label</span></code>
 does the same job as <code class="docutils literal notranslate"><span class="pre">x[[&quot;label&quot;]]</span></code> (saving five keystrokes:
 such a burden!).</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">spam</span><span class="o">=</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">eggs</span><span class="o">=</span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">`eggs and spam`</span><span class="o">=</span><span class="s">&quot;c&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">best.spam.ever</span><span class="o">=</span><span class="s">&quot;d&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">spam</span><span class="o">=</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="n">eggs</span><span class="o">=</span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="n">`eggs and spam`</span><span class="o">=</span><span class="s">"c"</span><span class="p">,</span><span class="w"> </span><span class="n">best.spam.ever</span><span class="o">=</span><span class="s">"d"</span><span class="p">)</span>
 <span class="n">x</span><span class="o">$</span><span class="n">eggs</span>
-<span class="c1">## [1] &quot;b&quot;</span>
+<span class="c1">## [1] "b"</span>
 <span class="n">x</span><span class="o">$</span><span class="n">best.spam.ever</span><span class="w">  </span><span class="c1"># recall that a dot has no special meaning in most contexts</span>
-<span class="c1">## [1] &quot;d&quot;</span>
+<span class="c1">## [1] "d"</span>
 </pre></div>
 </div>
 <p>Nonstandard names must still be enclosed in backticks (or quotes):</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">$</span><span class="n">`eggs and spam`</span><span class="w">  </span><span class="c1"># x[[&quot;eggs and spam&quot;]] is okay as usual</span>
-<span class="c1">## [1] &quot;c&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">$</span><span class="n">`eggs and spam`</span><span class="w">  </span><span class="c1"># x[["eggs and spam"]] is okay as usual</span>
+<span class="c1">## [1] "c"</span>
 </pre></div>
 </div>
 <p>We are minimalist by design here. Thence, we will avoid this
@@ -1105,11 +1105,11 @@ operator for it does not increase the expressive power of our
 function repertoire. Also, it does not work on atomic vectors
 nor matrices. Furthermore, it does not support names that are generated
 programmatically:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">what</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam&quot;</span>
-<span class="n">x</span><span class="o">$</span><span class="n">what</span><span class="w">  </span><span class="c1"># the same as x[[&quot;what&quot;]]; we do not want this</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">what</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam"</span>
+<span class="n">x</span><span class="o">$</span><span class="n">what</span><span class="w">  </span><span class="c1"># the same as x[["what"]]; we do not want this</span>
 <span class="c1">## NULL</span>
 <span class="n">x</span><span class="p">[[</span><span class="n">what</span><span class="p">]]</span><span class="w">  </span><span class="c1"># works fine</span>
-<span class="c1">## [1] &quot;a&quot;</span>
+<span class="c1">## [1] "a"</span>
 </pre></div>
 </div>
 <p>The support for the <em>partial matching</em> of element names has
@@ -1117,15 +1117,15 @@ been added to provide users working in interactive programming sessions
 with some relief in the case where they find typing the whole
 label daunting:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">$</span><span class="n">s</span>
-<span class="c1">## Warning in x$s: partial match of &#39;s&#39; to &#39;spam&#39;</span>
-<span class="c1">## [1] &quot;a&quot;</span>
+<span class="c1">## Warning in x$s: partial match of 's' to 'spam'</span>
+<span class="c1">## [1] "a"</span>
 </pre></div>
 </div>
 <p>Compare:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">[[</span><span class="s">&quot;s&quot;</span><span class="p">]]</span><span class="w">  </span><span class="c1"># no warning here...</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">[[</span><span class="s">"s"</span><span class="p">]]</span><span class="w">  </span><span class="c1"># no warning here...</span>
 <span class="c1">## NULL</span>
-<span class="n">x</span><span class="p">[[</span><span class="s">&quot;s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">exact</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">]]</span>
-<span class="c1">## [1] &quot;a&quot;</span>
+<span class="n">x</span><span class="p">[[</span><span class="s">"s"</span><span class="p">,</span><span class="w"> </span><span class="n">exact</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">]]</span>
+<span class="c1">## [1] "a"</span>
 </pre></div>
 </div>
 <p>Partial matching is generally a rubbishy programming practice.
@@ -1141,14 +1141,14 @@ which, sadly, is not the default.</p>
 </pre></div>
 </div>
 <p>as well as on an element assignment:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">$</span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;e&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">$</span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"e"</span>
 <span class="nf">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">## List of 5</span>
-<span class="c1">##  $ spam          : chr &quot;a&quot;</span>
-<span class="c1">##  $ eggs          : chr &quot;b&quot;</span>
-<span class="c1">##  $ eggs and spam : chr &quot;c&quot;</span>
-<span class="c1">##  $ best.spam.ever: chr &quot;d&quot;</span>
-<span class="c1">##  $ s             : chr &quot;e&quot;</span>
+<span class="c1">##  $ spam          : chr "a"</span>
+<span class="c1">##  $ eggs          : chr "b"</span>
+<span class="c1">##  $ eggs and spam : chr "c"</span>
+<span class="c1">##  $ best.spam.ever: chr "d"</span>
+<span class="c1">##  $ s             : chr "e"</span>
 </pre></div>
 </div>
 <p>It did not modify <code class="docutils literal notranslate"><span class="pre">spam</span></code> but added a new element, <code class="docutils literal notranslate"><span class="pre">s</span></code>.
@@ -1162,7 +1162,7 @@ have one less thing to worry about.</p>
 When we write:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">)</span>
-<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;two&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">"two"</span><span class="p">)</span>
 <span class="w">    </span><span class="m">3</span>
 <span class="p">}</span>
 <span class="c1">## [1] TRUE</span>
@@ -1171,7 +1171,7 @@ When we write:</p>
 </pre></div>
 </div>
 <p>The parser translates it to a call to:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">`{`</span><span class="p">(</span><span class="nf">print</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">),</span><span class="w"> </span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;two&quot;</span><span class="p">),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">`{`</span><span class="p">(</span><span class="nf">print</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">),</span><span class="w"> </span><span class="nf">cat</span><span class="p">(</span><span class="s">"two"</span><span class="p">),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
 <span class="c1">## [1] TRUE</span>
 <span class="c1">## two</span>
 <span class="c1">## [1] 3</span>
@@ -1186,13 +1186,13 @@ as the result of that call.</p>
 <p><strong class="command">if</strong> is a function too. As mentioned in <a class="reference internal" href="180-flow.html#sec-if"><span class="std std-numref">Section 8.1</span></a>,
 it returns the value corresponding to the expression
 that is evaluated conditionally. Hence, we may write:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.5</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;head&quot;</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="s">&quot;tail&quot;</span>
-<span class="c1">## [1] &quot;head&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.5</span><span class="p">)</span><span class="w"> </span><span class="s">"head"</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="s">"tail"</span>
+<span class="c1">## [1] "head"</span>
 </pre></div>
 </div>
 <p>but also:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">`if`</span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;head&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;tail&quot;</span><span class="p">)</span>
-<span class="c1">## [1] &quot;head&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">`if`</span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span><span class="w"> </span><span class="s">"head"</span><span class="p">,</span><span class="w"> </span><span class="s">"tail"</span><span class="p">)</span>
+<span class="c1">## [1] "head"</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -1287,7 +1287,7 @@ We call them <em>replacement functions</em>.</p>
 the input <code class="docutils literal notranslate"><span class="pre">x</span></code> with its modified version:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="w">  </span><span class="c1"># example input</span>
 <span class="n">x</span><span class="p">[</span><span class="m">3</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">0</span><span class="w">  </span><span class="c1"># replace the third element with 0</span>
-<span class="nf">length</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">7</span><span class="w">  </span><span class="c1"># &quot;replace&quot; length</span>
+<span class="nf">length</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">7</span><span class="w">  </span><span class="c1"># "replace" length</span>
 <span class="nf">names</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kc">LETTERS</span><span class="p">[</span><span class="nf">seq_along</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span><span class="w">  </span><span class="c1"># replace the names attribute</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># `x` is now different</span>
 <span class="c1">##  A  B  C  D  E  F  G</span>
@@ -1333,12 +1333,12 @@ is equivalent to
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>(*)
-According to <span id="id12">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span>,
+According to <span class="bibtex-citation" id="id12">[<a class="reference internal" href="999-bibliography.html#id11" title="R Development Core Team. (2026).  R Language Definition. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-lang.html.">70</a>]</span>,
 a call “<strong class="command">add</strong><code class="code docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">3)</span> <span class="pre">&lt;-</span> <span class="pre">1000</span></code>” is a syntactic
 sugar precisely for:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">`*tmp*`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">y</span><span class="w">  </span><span class="c1"># temporary substitution</span>
 <span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">`add&lt;-`</span><span class="p">(</span><span class="n">`*tmp*`</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="m">1000</span><span class="p">)</span>
-<span class="nf">rm</span><span class="p">(</span><span class="s">&quot;*tmp*&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># remove the named object from the current scope</span>
+<span class="nf">rm</span><span class="p">(</span><span class="s">"*tmp*"</span><span class="p">)</span><span class="w">  </span><span class="c1"># remove the named object from the current scope</span>
 </pre></div>
 </div>
 <p>This has at least two implications.
@@ -1397,7 +1397,7 @@ e.g., `<strong class="command">names&lt;-</strong>`,
 `<strong class="command">levels&lt;-</strong>`,
 etc.</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">3</span>
-<span class="nf">names</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># change the `names` attribute</span>
+<span class="nf">names</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">)</span><span class="w">  </span><span class="c1"># change the `names` attribute</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># x has been altered</span>
 <span class="c1">## a b c</span>
 <span class="c1">## 1 2 3</span>
@@ -1406,40 +1406,40 @@ etc.</p>
 <div style="margin-top: 1em"></div><p>Individual (arbitrary, including non-special ones) attributes can be
 set using `<strong class="command">attr&lt;-</strong>`, and all of them can be established
 via a single call to `<strong class="command">attributes&lt;-</strong>`.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam&quot;</span>
-<span class="nf">attributes</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="s">&quot;oval&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">smell</span><span class="o">=</span><span class="s">&quot;meaty&quot;</span><span class="p">)</span>
-<span class="nf">attributes</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">attributes</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">taste</span><span class="o">=</span><span class="s">&quot;umami&quot;</span><span class="p">)</span>
-<span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;colour&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;rose&quot;</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam"</span>
+<span class="nf">attributes</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="s">"oval"</span><span class="p">,</span><span class="w"> </span><span class="n">smell</span><span class="o">=</span><span class="s">"meaty"</span><span class="p">)</span>
+<span class="nf">attributes</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">attributes</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">taste</span><span class="o">=</span><span class="s">"umami"</span><span class="p">)</span>
+<span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"colour"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"rose"</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;spam&quot;</span>
-<span class="c1">## attr(,&quot;shape&quot;)</span>
-<span class="c1">## [1] &quot;oval&quot;</span>
-<span class="c1">## attr(,&quot;smell&quot;)</span>
-<span class="c1">## [1] &quot;meaty&quot;</span>
-<span class="c1">## attr(,&quot;taste&quot;)</span>
-<span class="c1">## [1] &quot;umami&quot;</span>
-<span class="c1">## attr(,&quot;colour&quot;)</span>
-<span class="c1">## [1] &quot;rose&quot;</span>
+<span class="c1">## [1] "spam"</span>
+<span class="c1">## attr(,"shape")</span>
+<span class="c1">## [1] "oval"</span>
+<span class="c1">## attr(,"smell")</span>
+<span class="c1">## [1] "meaty"</span>
+<span class="c1">## attr(,"taste")</span>
+<span class="c1">## [1] "umami"</span>
+<span class="c1">## attr(,"colour")</span>
+<span class="c1">## [1] "rose"</span>
 </pre></div>
 </div>
 <p>Also, setting an attribute to <code class="docutils literal notranslate"><span class="pre">NULL</span></code> results, by convention,
 in its removal:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;taste&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kc">NULL</span><span class="w">  </span><span class="c1"># it is tasteless now</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">attr</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="s">"taste"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kc">NULL</span><span class="w">  </span><span class="c1"># it is tasteless now</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;spam&quot;</span>
-<span class="c1">## attr(,&quot;shape&quot;)</span>
-<span class="c1">## [1] &quot;oval&quot;</span>
-<span class="c1">## attr(,&quot;smell&quot;)</span>
-<span class="c1">## [1] &quot;meaty&quot;</span>
-<span class="c1">## attr(,&quot;colour&quot;)</span>
-<span class="c1">## [1] &quot;rose&quot;</span>
+<span class="c1">## [1] "spam"</span>
+<span class="c1">## attr(,"shape")</span>
+<span class="c1">## [1] "oval"</span>
+<span class="c1">## attr(,"smell")</span>
+<span class="c1">## [1] "meaty"</span>
+<span class="c1">## attr(,"colour")</span>
+<span class="c1">## [1] "rose"</span>
 <span class="nf">attributes</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kc">NULL</span><span class="w">  </span><span class="c1"># remove all</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;spam&quot;</span>
+<span class="c1">## [1] "spam"</span>
 </pre></div>
 </div>
 <p>Which can be worthwhile in contexts such as:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">some_attrib</span><span class="o">=</span><span class="s">&quot;value&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">structure</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="n">some_attrib</span><span class="o">=</span><span class="s">"value"</span><span class="p">)</span>
 <span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">`attributes&lt;-`</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kc">NULL</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -1450,7 +1450,7 @@ The latter remains unchanged.</p>
 <h4><span class="section-number">9.3.6.4. </span>Compositions of replacement functions (*)<a class="headerlink" href="#compositions-of-replacement-functions" title="Link to this heading">¶</a></h4>
 <p>Updating only selected names like:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="m">3</span><span class="p">)</span>
-<span class="nf">names</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="m">2</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;spam&quot;</span>
+<span class="nf">names</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="m">2</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"spam"</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">##    a spam    c</span>
 <span class="c1">##    1    2    3</span>
@@ -1492,28 +1492,28 @@ equivalent to?</p>
 replaces specific elements in a character vector with other ones,
 allowing the following interface:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">`recode&lt;-`</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="n">...to.do...</span>
-<span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;eggs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;eggs&quot;</span><span class="p">)</span>
-<span class="nf">recode</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">eggs</span><span class="o">=</span><span class="s">&quot;best spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">bacon</span><span class="o">=</span><span class="s">&quot;yummy spam&quot;</span><span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"eggs"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"eggs"</span><span class="p">)</span>
+<span class="nf">recode</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">eggs</span><span class="o">=</span><span class="s">"best spam"</span><span class="p">,</span><span class="w"> </span><span class="n">bacon</span><span class="o">=</span><span class="s">"yummy spam"</span><span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="c1">## [1] &quot;spam&quot;       &quot;yummy spam&quot; &quot;best spam&quot;  &quot;spam&quot;       &quot;best spam&quot;</span>
+<span class="c1">## [1] "spam"       "yummy spam" "best spam"  "spam"       "best spam"</span>
 </pre></div>
 </div>
 <p>We see that the named character vector gives a few <code class="docutils literal notranslate"><span class="pre">from=&quot;to&quot;</span></code> pairs,
 e.g., all <code class="docutils literal notranslate"><span class="pre">eggs</span></code> are to be replaced by <code class="docutils literal notranslate"><span class="pre">best</span> <span class="pre">spam</span></code>.
 Determine which calls are equivalent to the following:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="m">3</span><span class="p">)</span>
-<span class="nf">recode</span><span class="p">(</span><span class="nf">names</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">c</span><span class="o">=</span><span class="s">&quot;z&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="s">&quot;y&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># or equivalently = ... ?</span>
+<span class="nf">recode</span><span class="p">(</span><span class="nf">names</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">c</span><span class="o">=</span><span class="s">"z"</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="s">"y"</span><span class="p">)</span><span class="w">  </span><span class="c1"># or equivalently = ... ?</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">## a y z</span>
 <span class="c1">## 1 2 3</span>
-<span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;eggs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;cauliflower&quot;</span><span class="p">))</span>
-<span class="nf">recode</span><span class="p">(</span><span class="n">y</span><span class="p">[[</span><span class="m">2</span><span class="p">]])</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">cauliflower</span><span class="o">=</span><span class="s">&quot;broccoli&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># or = ... ?</span>
+<span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"eggs"</span><span class="p">,</span><span class="w"> </span><span class="s">"cauliflower"</span><span class="p">))</span>
+<span class="nf">recode</span><span class="p">(</span><span class="n">y</span><span class="p">[[</span><span class="m">2</span><span class="p">]])</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">cauliflower</span><span class="o">=</span><span class="s">"broccoli"</span><span class="p">)</span><span class="w">  </span><span class="c1"># or = ... ?</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 <span class="c1">## [[1]]</span>
-<span class="c1">## [1] &quot;spam&quot;  &quot;bacon&quot; &quot;spam&quot;</span>
+<span class="c1">## [1] "spam"  "bacon" "spam"</span>
 <span class="c1">##</span>
 <span class="c1">## [[2]]</span>
-<span class="c1">## [1] &quot;spam&quot;     &quot;eggs&quot;     &quot;broccoli&quot;</span>
+<span class="c1">## [1] "spam"     "eggs"     "broccoli"</span>
 </pre></div>
 </div>
 </div></div><div class="proof proof-type-exercise" id="id39">
@@ -1525,7 +1525,7 @@ Determine which calls are equivalent to the following:</p>
 <p>(*) Consider an example matrix with the <code class="docutils literal notranslate"><span class="pre">dimnames</span></code>
 attribute whose <code class="docutils literal notranslate"><span class="pre">names</span></code> attribute is set (more
 details in <a class="reference internal" href="230-matrix.html#chap-matrix"><span class="std std-numref">Chapter 11</span></a>):</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">Titanic</span><span class="p">[</span><span class="s">&quot;Crew&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Adult&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">])</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">Titanic</span><span class="p">[</span><span class="s">"Crew"</span><span class="p">,</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="s">"Adult"</span><span class="p">,</span><span class="w"> </span><span class="p">])</span>
 <span class="c1">##         Survived</span>
 <span class="c1">## Sex       No Yes</span>
 <span class="c1">##   Male   670 192</span>
@@ -1534,7 +1534,7 @@ details in <a class="reference internal" href="230-matrix.html#chap-matrix"><spa
 </div>
 <p>Applying the `<strong class="command">recode&lt;-</strong>` function from
 <a class="reference internal" href="#exercise-recode"><span class="std std-numref">Exercise 9.20</span></a>, we can change the <code class="docutils literal notranslate"><span class="pre">x</span></code> object in place:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">recode</span><span class="p">(</span><span class="nf">names</span><span class="p">(</span><span class="nf">dimnames</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">Sex</span><span class="o">=</span><span class="s">&quot;sex&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Survived</span><span class="o">=</span><span class="s">&quot;survived&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">recode</span><span class="p">(</span><span class="nf">names</span><span class="p">(</span><span class="nf">dimnames</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">Sex</span><span class="o">=</span><span class="s">"sex"</span><span class="p">,</span><span class="w"> </span><span class="n">Survived</span><span class="o">=</span><span class="s">"survived"</span><span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">##         survived</span>
 <span class="c1">## sex       No Yes</span>
@@ -1561,8 +1561,8 @@ a recoded copy of the following:</p>
 but now let an example object be a list with
 an element of the <code class="docutils literal notranslate"><span class="pre">factor</span></code> class:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.list</span><span class="p">(</span><span class="n">iris</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">51</span><span class="p">,</span><span class="w"> </span><span class="m">101</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)])</span>
-<span class="nf">recode</span><span class="p">(</span><span class="nf">levels</span><span class="p">(</span><span class="n">x</span><span class="p">[[</span><span class="s">&quot;Species&quot;</span><span class="p">]]))</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span>
-<span class="w">    </span><span class="n">setosa</span><span class="o">=</span><span class="s">&quot;SET&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">versicolor</span><span class="o">=</span><span class="s">&quot;VER&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">virginica</span><span class="o">=</span><span class="s">&quot;VIR&quot;</span>
+<span class="nf">recode</span><span class="p">(</span><span class="nf">levels</span><span class="p">(</span><span class="n">x</span><span class="p">[[</span><span class="s">"Species"</span><span class="p">]]))</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span>
+<span class="w">    </span><span class="n">setosa</span><span class="o">=</span><span class="s">"SET"</span><span class="p">,</span><span class="w"> </span><span class="n">versicolor</span><span class="o">=</span><span class="s">"VER"</span><span class="p">,</span><span class="w"> </span><span class="n">virginica</span><span class="o">=</span><span class="s">"VIR"</span>
 <span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="c1">## $Sepal.Length</span>
@@ -1621,10 +1621,10 @@ inside a function’s body are <em>relative</em> to each call to that function.<
 <span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">5</span>
 <span class="nf">test_change</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="m">10</span><span class="p">)</span>
 <span class="c1">## [1] -11 -21 -31 -41 -51</span>
-<span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># x in the function&#39;s body was a different x</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="c1"># x in the function's body was a different x</span>
 <span class="c1">## [1] 1 2 3 4 5</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="w">  </span><span class="c1"># z was local</span>
-<span class="c1">## Error: ! object &#39;z&#39; not found</span>
+<span class="c1">## Error: ! object 'z' not found</span>
 </pre></div>
 </div>
 <p>Both <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code> are local variables. They only live whilst our function
@@ -1651,7 +1651,7 @@ It is an ordinary named object created alongside <code class="docutils literal n
 <section id="closures">
 <span id="sec-closures"></span><h3><span class="section-number">9.4.3. </span>Closures (*)<a class="headerlink" href="#closures" title="Link to this heading">¶</a></h3>
 <p>Most user-defined functions are, in fact, instances
-of the so-called <em>closures</em>; see <a class="reference internal" href="330-environment.html#sec-lexical-scope"><span class="std std-numref">Section 16.3.2</span></a> and <span id="id15">[<a class="reference internal" href="999-bibliography.html#id16" title="Abelson, H., Sussman, G.J., and Sussman, J. (1996).  Structure and Interpretation of Computer Programs. MIT Press.">1</a>]</span>.
+of the so-called <em>closures</em>; see <a class="reference internal" href="330-environment.html#sec-lexical-scope"><span class="std std-numref">Section 16.3.2</span></a> and <span class="bibtex-citation" id="id15">[<a class="reference internal" href="999-bibliography.html#id16" title="Abelson, H., Sussman, G.J., and Sussman, J. (1996).  Structure and Interpretation of Computer Programs. MIT Press.">1</a>]</span>.
 They not only consist of an R expression to evaluate
 but also can carry auxiliary data.</p>
 <p>For instance, given two numeric vectors <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> of the same length,
@@ -1672,20 +1672,20 @@ a corresponding <span class="math">\(y\)</span> can be determined for any <span 
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="n">f1</span><span class="p">)</span>
 <span class="c1">## function (v)</span>
 <span class="c1">## .approxfun(x, y, v, method, yleft, yright, f, na.rm)</span>
-<span class="c1">## &lt;environment: 0x5620adb098b8&gt;</span>
+<span class="c1">## &lt;environment: 0x557f48623f68&gt;</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">f2</span><span class="p">)</span>
 <span class="c1">## function (v)</span>
 <span class="c1">## .approxfun(x, y, v, method, yleft, yright, f, na.rm)</span>
-<span class="c1">## &lt;environment: 0x5620adb4c268&gt;</span>
+<span class="c1">## &lt;environment: 0x557f48595f00&gt;</span>
 </pre></div>
 </div>
 <p>We might wonder why they produce different results:
 after all, they are identical.
 It turns out, however, that they internally store additional
 data that are referred to when they are called:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">environment</span><span class="p">(</span><span class="n">f1</span><span class="p">)[[</span><span class="s">&quot;y&quot;</span><span class="p">]]</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">environment</span><span class="p">(</span><span class="n">f1</span><span class="p">)[[</span><span class="s">"y"</span><span class="p">]]</span>
 <span class="c1">##  [1] 0.00 0.01 0.04 0.09 0.16 0.25 0.36 0.49 0.64 0.81 1.00</span>
-<span class="nf">environment</span><span class="p">(</span><span class="n">f2</span><span class="p">)[[</span><span class="s">&quot;y&quot;</span><span class="p">]]</span>
+<span class="nf">environment</span><span class="p">(</span><span class="n">f2</span><span class="p">)[[</span><span class="s">"y"</span><span class="p">]]</span>
 <span class="c1">##  [1] 0.000 0.001 0.008 0.027 0.064 0.125 0.216 0.343 0.512 0.729 1.000</span>
 </pre></div>
 </div>
@@ -1753,7 +1753,7 @@ thanks to this mechanism.</p>
 <p>In the following example, we do not use the function’s argument at all:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">lazy_test1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="m">1</span><span class="w">  </span><span class="c1"># x is not used</span>
 
-<span class="nf">lazy_test1</span><span class="p">({</span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;and now for something completely different!&quot;</span><span class="p">);</span><span class="w"> </span><span class="m">7</span><span class="p">})</span>
+<span class="nf">lazy_test1</span><span class="p">({</span><span class="nf">cat</span><span class="p">(</span><span class="s">"and now for something completely different!"</span><span class="p">);</span><span class="w"> </span><span class="m">7</span><span class="p">})</span>
 <span class="c1">## [1] 1</span>
 </pre></div>
 </div>
@@ -1767,14 +1767,14 @@ thanks to this mechanism.</p>
 <p>Next, let’s use <code class="docutils literal notranslate"><span class="pre">x</span></code> amidst other expressions in a function’s body:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">lazy_test2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;it&#39;s... &quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">"it's... "</span><span class="p">)</span>
 <span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">x</span><span class="o">+</span><span class="n">x</span><span class="w">  </span><span class="c1"># using x twice</span>
-<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot; a man with two noses&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="s">" a man with two noses"</span><span class="p">)</span>
 <span class="w">    </span><span class="n">y</span>
 <span class="p">}</span>
 
-<span class="nf">lazy_test2</span><span class="p">({</span><span class="nf">cat</span><span class="p">(</span><span class="s">&quot;and now for something completely different!&quot;</span><span class="p">);</span><span class="w"> </span><span class="m">7</span><span class="p">})</span>
-<span class="c1">## it&#39;s... and now for something completely different! a man with two noses</span>
+<span class="nf">lazy_test2</span><span class="p">({</span><span class="nf">cat</span><span class="p">(</span><span class="s">"and now for something completely different!"</span><span class="p">);</span><span class="w"> </span><span class="m">7</span><span class="p">})</span>
+<span class="c1">## it's... and now for something completely different! a man with two noses</span>
 <span class="c1">## [1] 14</span>
 </pre></div>
 </div>
@@ -1839,14 +1839,14 @@ There are two primary use cases of the ellipsis<a class="footnote-reference brac
 <span></span><span class="c1">## [1] 1 2 3</span>
 <span></span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="o">:</span><span class="m">7</span><span class="p">)</span><span class="w">  </span><span class="c1"># two arguments</span>
 <span></span><span class="c1">## [1] 1 2 3 4 5 6 7</span>
-<span></span><span class="nf">structure</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># no additional arguments</span>
-<span></span><span class="c1">## [1] &quot;spam&quot;</span>
-<span></span><span class="nf">structure</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="o">=</span><span class="s">&quot;rose&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">taste</span><span class="o">=</span><span class="s">&quot;umami&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># two further arguments</span>
-<span></span><span class="c1">## [1] &quot;spam&quot;</span>
-<span class="c1">## attr(,&quot;color&quot;)</span>
-<span class="c1">## [1] &quot;rose&quot;</span>
-<span class="c1">## attr(,&quot;taste&quot;)</span>
-<span class="c1">## [1] &quot;umami&quot;</span>
+<span></span><span class="nf">structure</span><span class="p">(</span><span class="s">"spam"</span><span class="p">)</span><span class="w">  </span><span class="c1"># no additional arguments</span>
+<span></span><span class="c1">## [1] "spam"</span>
+<span></span><span class="nf">structure</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="o">=</span><span class="s">"rose"</span><span class="p">,</span><span class="w"> </span><span class="n">taste</span><span class="o">=</span><span class="s">"umami"</span><span class="p">)</span><span class="w">  </span><span class="c1"># two further arguments</span>
+<span></span><span class="c1">## [1] "spam"</span>
+<span class="c1">## attr(,"color")</span>
+<span class="c1">## [1] "rose"</span>
+<span class="c1">## attr(,"taste")</span>
+<span class="c1">## [1] "umami"</span>
 <span></span><span class="nf">cbind</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="o">:</span><span class="m">4</span><span class="p">)</span><span class="w">  </span><span class="c1"># two</span>
 <span></span><span class="c1">##      [,1] [,2]</span>
 <span class="c1">## [1,]    1    3</span>
@@ -1937,9 +1937,9 @@ to a character vector.</p>
 <span class="w">    </span><span class="nf">deparse</span><span class="p">(</span><span class="nf">substitute</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w">  </span><span class="c1"># does not evaluate whatever is behind `x`</span>
 
 <span class="nf">test_deparse_substitute</span><span class="p">(</span><span class="n">testing</span><span class="m">+1+2+3</span><span class="p">)</span>
-<span class="c1">## [1] &quot;testing + 1 + 2 + 3&quot;</span>
+<span class="c1">## [1] "testing + 1 + 2 + 3"</span>
 <span class="nf">test_deparse_substitute</span><span class="p">(</span><span class="n">spam</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">spam</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">bacon</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nf">grilled</span><span class="p">(</span><span class="n">spam</span><span class="p">))</span>
-<span class="c1">## [1] &quot;spam &amp; spam^2 &amp; bacon | grilled(spam)&quot;</span>
+<span class="c1">## [1] "spam &amp; spam^2 &amp; bacon | grilled(spam)"</span>
 </pre></div>
 </div>
 <div class="proof proof-type-exercise" id="id48">
@@ -2008,14 +2008,14 @@ will actually be assumed.</p>
 we will find the code line responsible for this odd behaviour:
 “<code class="docutils literal notranslate"><span class="pre">alternative</span> <span class="pre">&lt;-</span> </code><strong class="command">match.arg</strong><code class="code docutils literal notranslate"><span class="pre">(alternative)</span></code>”.
 Consider the following example:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">test_match_arg</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c&quot;</span><span class="p">))</span><span class="w"> </span><span class="nf">match.arg</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">test_match_arg</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="nf">c</span><span class="p">(</span><span class="s">"a"</span><span class="p">,</span><span class="w"> </span><span class="s">"b"</span><span class="p">,</span><span class="w"> </span><span class="s">"c"</span><span class="p">))</span><span class="w"> </span><span class="nf">match.arg</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
 <span class="nf">test_match_arg</span><span class="p">()</span><span class="w">  </span><span class="c1"># missing argument; choose first</span>
-<span class="c1">## [1] &quot;a&quot;</span>
-<span class="nf">test_match_arg</span><span class="p">(</span><span class="s">&quot;c&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># one of the predefined options</span>
-<span class="c1">## [1] &quot;c&quot;</span>
-<span class="nf">test_match_arg</span><span class="p">(</span><span class="s">&quot;d&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># unexpected setting</span>
-<span class="c1">## Error in `match.arg()`: ! &#39;arg&#39; should be one of &quot;a&quot;, &quot;b&quot;, &quot;c&quot;</span>
+<span class="c1">## [1] "a"</span>
+<span class="nf">test_match_arg</span><span class="p">(</span><span class="s">"c"</span><span class="p">)</span><span class="w">  </span><span class="c1"># one of the predefined options</span>
+<span class="c1">## [1] "c"</span>
+<span class="nf">test_match_arg</span><span class="p">(</span><span class="s">"d"</span><span class="p">)</span><span class="w">  </span><span class="c1"># unexpected setting</span>
+<span class="c1">## Error in `match.arg()`: ! 'arg' should be one of "a", "b", "c"</span>
 </pre></div>
 </div>
 <p>In the current context, <strong class="command">match.arg</strong> only allows an actual parameter
@@ -2110,7 +2110,7 @@ old version is deprecated and will be removed in, say, two years?
 <p>R 4.0 defined a new function called <strong class="command">deparse1</strong>.
 It is nothing but a combination of <strong class="command">deparse</strong> and <strong class="command">paste</strong>:</p>
 <div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="n">deparse1</span><span class="p">)</span>
-<span class="c1">## function (expr, collapse = &quot; &quot;, width.cutoff = 500L, ...)</span>
+<span class="c1">## function (expr, collapse = " ", width.cutoff = 500L, ...)</span>
 <span class="c1">## paste(deparse(expr, width.cutoff, ...), collapse = collapse)</span>
 <span class="c1">## &lt;environment: namespace:base&gt;</span>
 </pre></div>
@@ -2492,7 +2492,7 @@ lines/proprietary solutions/payable services, etc.</p>
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T15:11:17+0200.
+              Last updated on 2026-11-30T10:46:15+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -2586,8 +2586,8 @@ lines/proprietary solutions/payable services, etc.</p>
     </aside>
   </div>
 </div><script src="../_static/documentation_options.js?v=e562d664"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/proof.js"></script>
     <script src="../_static/katex.min.js?v=5cc8ed51"></script>

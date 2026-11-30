@@ -29,10 +29,10 @@
         <link rel="canonical" href="https://deepr.gagolewski.com/chapter/310-compiled.html">
         <link rel="prefetch" href="https://www.gagolewski.com/_static/img/deepr.png" as="image">
 
-    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/deepr.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://www.gagolewski.com/_static/img/deepr.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
         <title>14. Interfacing compiled code (**) - Deep R Programming</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/proof.css" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" />
     <link rel="stylesheet" type="text/css" href="../_static/katex-math.css?v=05624691" />
@@ -330,7 +330,7 @@ Refer to the <a class="reference internal" href="000-preface.html#chap-preface">
 <a class="reference external" href="https://github.com/gagolews/deepr">bug/typo reports/fixes</a>
 are appreciated. Make sure to check out
 <a class="reference external" href="https://datawranglingpy.gagolewski.com/"><em>Minimalist Data Wrangling with Python</em></a>
-<span id="id1">[<a class="reference internal" href="999-bibliography.html#id3" title="Gagolewski, M. (2026).  Minimalist Data Wrangling with Python. URL: https://datawranglingpy.gagolewski.com/, DOI: 10.5281/zenodo.6451068.">28</a>]</span>, too.</em></p>
+<span class="bibtex-citation" id="id1">[<a class="reference internal" href="999-bibliography.html#id3" title="Gagolewski, M. (2026).  Minimalist Data Wrangling with Python. URL: https://datawranglingpy.gagolewski.com/, DOI: 10.5281/zenodo.6451068.">28</a>]</span>, too.</em></p>
 </div></blockquote>
 <p>R is an effective <em>glue</em> language. It is suitable for composing
 whole data wrangling pipelines: from data import through processing,
@@ -364,10 +364,10 @@ Thanks to this, we will be able to reuse
 them in other environments such as Python (e.g., via Cython) or Julia
 (remember that R is one of <em>many</em> languages out there).
 For those who are interested in specifics,
-the definitive reference is the <em>Writing R Extensions</em> manual <span id="id5">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>,
-but see also Chapter 11 of <span id="id6">[<a class="reference internal" href="999-bibliography.html#id19" title="Chambers, J.M. (2008).  Software for Data Analysis. Programming with R. Springer.">11</a>]</span>. Furthermore, R’s source
+the definitive reference is the <em>Writing R Extensions</em> manual <span class="bibtex-citation" id="id5">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>,
+but see also Chapter 11 of <span class="bibtex-citation" id="id6">[<a class="reference internal" href="999-bibliography.html#id19" title="Chambers, J.M. (2008).  Software for Data Analysis. Programming with R. Springer.">11</a>]</span>. Furthermore, R’s source
 code provides many working examples of how to deal with R objects in C.</p>
-<p>We assume some knowledge of the C language; see <span id="id9">[<a class="reference internal" href="999-bibliography.html#id36" title="Kernighan, B.W. and Ritchie, D. (1988).  The C Programming Language. Prentice Hall.">39</a>]</span>.
+<p>We assume some knowledge of the C language; see <span class="bibtex-citation" id="id9">[<a class="reference internal" href="999-bibliography.html#id36" title="Kernighan, B.W. and Ritchie, D. (1988).  The C Programming Language. Prentice Hall.">39</a>]</span>.
 The reader can skip this chapter now and return to it later:
 the remaining material is not contingent on the current one.
 Otherwise, from now on, we take for granted that our environment
@@ -418,7 +418,7 @@ and its size, which is a standard<a class="footnote-reference brackets" href="#f
 an array of <code class="docutils literal notranslate"><span class="pre">double</span></code>s.
 Its definition is given in <code class="file docutils literal notranslate"><span class="pre">src/cfuns.c</span></code>. We see that it is
 nothing more than a simple sum of all the elements in an array:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;cfuns.h&quot;</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"cfuns.h"</span>
 
 <span class="cm">/* computes the sum of all elements in an array x of size n */</span>
 <span class="kt">double</span><span class="w"> </span><span class="nf">my_c_sum</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
@@ -454,8 +454,8 @@ Thus, let us declare our R-callable wrapper in <code class="file docutils litera
 </pre></div>
 </div>
 <p>The actual definition is included in <code class="file docutils literal notranslate"><span class="pre">src/rfuns.c</span></code>:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rfuns.h&quot;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;cfuns.h&quot;</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"rfuns.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"cfuns.h"</span>
 
 <span class="cm">/* a wrapper around my_c_sum callable from R */</span>
 <span class="n">SEXP</span><span class="w"> </span><span class="nf">my_c_sum_wrapper</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
@@ -465,7 +465,7 @@ Thus, let us declare our R-callable wrapper in <code class="file docutils litera
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="cm">/* the caller is expected to prepare the arguments</span>
 <span class="cm">           (doing it at the C level is tedious work) */</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` should be a vector of the type &#39;double&#39;&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` should be a vector of the type 'double'"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">my_c_sum</span><span class="p">(</span><span class="n">REAL</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="p">)</span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">x</span><span class="p">));</span>
@@ -492,18 +492,18 @@ we must convert it to an R object so that it can be returned to our
 environment. Here, it is a newly allocated
 numeric vector of length one. We did this by calling
 <strong class="program">C</strong><code class="code docutils literal notranslate"><span class="pre">::</span></code><strong class="command">Rf_ScalarReal</strong>.</p>
-<div style="margin-top: 1em"></div><p>Although optional (see Section 5.4 of <span id="id11">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>),
+<div style="margin-top: 1em"></div><p>Although optional (see Section 5.4 of <span class="bibtex-citation" id="id11">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>),
 we will register <strong class="program">C</strong><code class="code docutils literal notranslate"><span class="pre">::</span></code><strong class="command">my_c_sum_wrapper</strong>
 as a callable function explicitly. This way, R will not be struggling
 to find the specific entry point in the resulting dynamically linked library
 (DLL). We do this in <code class="file docutils literal notranslate"><span class="pre">src/cpackagedemo.c</span></code>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;R_ext/Rdynload.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rfuns.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rfuns.h"</span>
 
 <span class="cm">/* the list of functions available in R via a call to .Call():</span>
 <span class="cm">   each entry is like {exported_name, fun_pointer, number_of_arguments} */</span>
 <span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">R_CallMethodDef</span><span class="w"> </span><span class="n">cCallMethods</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">{</span><span class="s">&quot;my_c_sum_wrapper&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">DL_FUNC</span><span class="p">)</span><span class="o">&amp;</span><span class="n">my_c_sum_wrapper</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="s">"my_c_sum_wrapper"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">DL_FUNC</span><span class="p">)</span><span class="o">&amp;</span><span class="n">my_c_sum_wrapper</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span><span class="w">  </span><span class="c1">// the end of the list (sentinel)</span>
 <span class="p">};</span>
 
@@ -523,10 +523,10 @@ Here are the contents of <code class="file docutils literal notranslate"><span c
 <span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">is.double</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 <span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.double</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
-<span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">.Call</span><span class="p">(</span><span class="s">&quot;my_c_sum_wrapper&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">PACKAGE</span><span class="o">=</span><span class="s">&quot;cpackagedemo&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">.Call</span><span class="p">(</span><span class="s">"my_c_sum_wrapper"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">PACKAGE</span><span class="o">=</span><span class="s">"cpackagedemo"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1"># some rather random postprocessing:</span>
-<span class="w">    </span><span class="nf">attr</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;what&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">deparse</span><span class="p">(</span><span class="nf">substitute</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="w">    </span><span class="nf">attr</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">"what"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">deparse</span><span class="p">(</span><span class="nf">substitute</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 <span class="w">    </span><span class="n">s</span>
 <span class="p">}</span>
 </pre></div>
@@ -541,11 +541,11 @@ for registering the exported R names and indicating the DLL to use:</p>
 (e.g., by running “<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span> <span class="pre">INSTALL</span> <span class="pre">&lt;pkgdir&gt;</span></code>” in the
 terminal or calling <strong class="command">install.packages</strong>),
 we can test it by calling:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="s">&quot;cpackagedemo&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="s">"cpackagedemo"</span><span class="p">)</span>
 <span class="nf">my_sum</span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">100</span><span class="p">)</span><span class="o">/</span><span class="m">100</span><span class="p">)</span>
 <span class="c1">## [1] 0.49856</span>
-<span class="c1">## attr(,&quot;what&quot;)</span>
-<span class="c1">## [1] &quot;runif(100)/100&quot;</span>
+<span class="c1">## attr(,"what")</span>
+<span class="c1">## [1] "runif(100)/100"</span>
 </pre></div>
 </div>
 <div class="proof proof-type-exercise" id="id32">
@@ -563,7 +563,7 @@ in R, the first element is at index 1. Compare its run time against
 <h3><span class="section-number">14.1.2. </span><code class="code docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span> <span class="pre">SHLIB</span></code><a class="headerlink" href="#r-cmd-shlib" title="Link to this heading">¶</a></h3>
 <p>The “<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">CMD</span> <span class="pre">SHLIB</span> <span class="pre">&lt;files&gt;</span></code>” shell command compiles one or more source files
 without the need for turning them into standalone packages;
-see <span id="id12">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>. Then, <strong class="command">dyn.load</strong> loads the resulting DLL.</p>
+see <span class="bibtex-citation" id="id12">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>. Then, <strong class="command">dyn.load</strong> loads the resulting DLL.</p>
 <div class="proof proof-type-exercise" id="id33">
 
     <div class="proof-title">
@@ -588,9 +588,9 @@ in the <strong class="program">cpackagedemo</strong> source code repository:</p>
 
 <span class="n">SEXP</span><span class="w"> </span><span class="nf">C_hello</span><span class="p">()</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">Rprintf</span><span class="p">(</span><span class="s">&quot;The mill&#39;s closed. There&#39;s no more work. We&#39;re destitute.</span><span class="se">\n</span><span class="s">&quot;</span>
-<span class="w">        </span><span class="s">&quot;I&#39;m afraid I&#39;ve no choice but to sell you all &quot;</span>
-<span class="w">        </span><span class="s">&quot;for scientific experiments.</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Rprintf</span><span class="p">(</span><span class="s">"The mill's closed. There's no more work. We're destitute.</span><span class="se">\n</span><span class="s">"</span>
+<span class="w">        </span><span class="s">"I'm afraid I've no choice but to sell you all "</span>
+<span class="w">        </span><span class="s">"for scientific experiments.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">R_NilValue</span><span class="p">;</span>
 <span class="p">}</span>
 
@@ -598,17 +598,17 @@ in the <strong class="program">cpackagedemo</strong> source code repository:</p>
 <span class="cm"># this chunk will be extracted and executed by `csource`.</span>
 
 <span class="cm">hello &lt;- function()</span>
-<span class="cm">    invisible(.Call(&quot;C_hello&quot;, PACKAGE=&quot;helloworld&quot;))</span>
+<span class="cm">    invisible(.Call("C_hello", PACKAGE="helloworld"))</span>
 
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Let’s compile it and call the aforementioned R function.</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">source</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/csource.R&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># defines csource</span>
-<span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/helloworld.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">source</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/csource.R"</span><span class="p">)</span><span class="w">  </span><span class="c1"># defines csource</span>
+<span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/helloworld.c"</span><span class="p">)</span>
 <span class="nf">hello</span><span class="p">()</span>
-<span class="c1">## The mill&#39;s closed. There&#39;s no more work. We&#39;re destitute.</span>
-<span class="c1">## I&#39;m afraid I&#39;ve no choice but to sell you all for scientific experiments.</span>
+<span class="c1">## The mill's closed. There's no more work. We're destitute.</span>
+<span class="c1">## I'm afraid I've no choice but to sell you all for scientific experiments.</span>
 </pre></div>
 </div>
 <div class="proof proof-type-exercise" id="id34">
@@ -650,11 +650,11 @@ let alone read with understanding.</p>
 <span class="w">    </span><span class="n">libname</span><span class="o">=</span><span class="kc">NULL</span><span class="p">,</span><span class="w">  </span><span class="c1"># defaults to the base name of `fname` without extension</span>
 <span class="w">    </span><span class="n">shlibargs</span><span class="o">=</span><span class="nf">character</span><span class="p">(),</span>
 <span class="w">    </span><span class="n">headers</span><span class="o">=</span><span class="nf">paste0</span><span class="p">(</span>
-<span class="w">        </span><span class="s">&quot;#include &lt;R.h&gt;\n&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s">&quot;#include &lt;Rinternals.h&gt;\n&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s">&quot;#include &lt;Rmath.h&gt;\n&quot;</span>
+<span class="w">        </span><span class="s">"#include &lt;R.h&gt;\n"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"#include &lt;Rinternals.h&gt;\n"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"#include &lt;Rmath.h&gt;\n"</span>
 <span class="w">    </span><span class="p">),</span>
-<span class="w">    </span><span class="n">R</span><span class="o">=</span><span class="nf">file.path</span><span class="p">(</span><span class="nf">R.home</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;bin/R&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">R</span><span class="o">=</span><span class="nf">file.path</span><span class="p">(</span><span class="nf">R.home</span><span class="p">(),</span><span class="w"> </span><span class="s">"bin/R"</span><span class="p">)</span>
 <span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">file.exists</span><span class="p">(</span><span class="n">fname</span><span class="p">))</span>
@@ -664,26 +664,26 @@ let alone read with understanding.</p>
 
 <span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">is.null</span><span class="p">(</span><span class="n">libname</span><span class="p">))</span>
 <span class="w">        </span><span class="n">libname</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">regmatches</span><span class="p">(</span><span class="nf">basename</span><span class="p">(</span><span class="n">fname</span><span class="p">),</span>
-<span class="w">            </span><span class="nf">regexpr</span><span class="p">(</span><span class="s">&quot;[^.]*(?=\\..*)&quot;</span><span class="p">,</span><span class="w"> </span><span class="nf">basename</span><span class="p">(</span><span class="n">fname</span><span class="p">),</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
+<span class="w">            </span><span class="nf">regexpr</span><span class="p">(</span><span class="s">"[^.]*(?=\\..*)"</span><span class="p">,</span><span class="w"> </span><span class="nf">basename</span><span class="p">(</span><span class="n">fname</span><span class="p">),</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">))</span>
 
 <span class="w">    </span><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">is.character</span><span class="p">(</span><span class="n">libname</span><span class="p">),</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">libname</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1"># read the source file:</span>
-<span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="nf">readLines</span><span class="p">(</span><span class="n">fname</span><span class="p">),</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">&quot;\n&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="nf">readLines</span><span class="p">(</span><span class="n">fname</span><span class="p">),</span><span class="w"> </span><span class="n">collapse</span><span class="o">=</span><span class="s">"\n"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="c1"># set up output file names:</span>
-<span class="w">    </span><span class="n">tmpdir</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">normalizePath</span><span class="p">(</span><span class="nf">tempdir</span><span class="p">(),</span><span class="w"> </span><span class="n">winslash</span><span class="o">=</span><span class="s">&quot;/&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># tempdir on Win uses \</span>
-<span class="w">    </span><span class="n">dynlib_ext</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">.Platform</span><span class="p">[[</span><span class="s">&quot;dynlib.ext&quot;</span><span class="p">]]</span>
-<span class="w">    </span><span class="n">libpath</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">file.path</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span><span class="w"> </span><span class="nf">sprintf</span><span class="p">(</span><span class="s">&quot;%s%s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">libname</span><span class="p">,</span><span class="w"> </span><span class="n">dynlib_ext</span><span class="p">))</span>
+<span class="w">    </span><span class="n">tmpdir</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">normalizePath</span><span class="p">(</span><span class="nf">tempdir</span><span class="p">(),</span><span class="w"> </span><span class="n">winslash</span><span class="o">=</span><span class="s">"/"</span><span class="p">)</span><span class="w">  </span><span class="c1"># tempdir on Win uses \</span>
+<span class="w">    </span><span class="n">dynlib_ext</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">.Platform</span><span class="p">[[</span><span class="s">"dynlib.ext"</span><span class="p">]]</span>
+<span class="w">    </span><span class="n">libpath</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">file.path</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span><span class="w"> </span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"%s%s"</span><span class="p">,</span><span class="w"> </span><span class="n">libname</span><span class="p">,</span><span class="w"> </span><span class="n">dynlib_ext</span><span class="p">))</span>
 <span class="w">    </span><span class="n">cfname</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">file.path</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span><span class="w"> </span><span class="nf">basename</span><span class="p">(</span><span class="n">fname</span><span class="p">))</span>
-<span class="w">    </span><span class="n">rfname</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sub</span><span class="p">(</span><span class="s">&quot;\\..*?$&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.R&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cfname</span><span class="p">,</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w">  </span><span class="c1"># .R extension</span>
+<span class="w">    </span><span class="n">rfname</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sub</span><span class="p">(</span><span class="s">"\\..*?$"</span><span class="p">,</span><span class="w"> </span><span class="s">".R"</span><span class="p">,</span><span class="w"> </span><span class="n">cfname</span><span class="p">,</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span><span class="w">  </span><span class="c1"># .R extension</span>
 
 <span class="w">    </span><span class="c1"># separate the /* R ... &lt;R code&gt; ... R */ chunk from the source file:</span>
-<span class="w">    </span><span class="n">rpart</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">regexec</span><span class="p">(</span><span class="s">&quot;(?smi)^/\\* R\\s?(.*)R \\*/$&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)[[</span><span class="m">1</span><span class="p">]]</span>
+<span class="w">    </span><span class="n">rpart</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">regexec</span><span class="p">(</span><span class="s">"(?smi)^/\\* R\\s?(.*)R \\*/$"</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">perl</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)[[</span><span class="m">1</span><span class="p">]]</span>
 <span class="w">    </span><span class="n">rpart_start</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rpart</span>
-<span class="w">    </span><span class="n">rpart_len</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">attr</span><span class="p">(</span><span class="n">rpart</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;match.length&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">rpart_len</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">attr</span><span class="p">(</span><span class="n">rpart</span><span class="p">,</span><span class="w"> </span><span class="s">"match.length"</span><span class="p">)</span>
 <span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">rpart_start</span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">rpart_len</span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
-<span class="w">        </span><span class="nf">stop</span><span class="p">(</span><span class="s">&quot;enclose R code between /* R ... and ... R */&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="nf">stop</span><span class="p">(</span><span class="s">"enclose R code between /* R ... and ... R */"</span><span class="p">)</span>
 
 <span class="w">    </span><span class="n">rcode</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">substr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">rpart_start</span><span class="p">[</span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="n">rpart_start</span><span class="p">[</span><span class="m">2</span><span class="p">]</span><span class="o">+</span><span class="n">rpart_len</span><span class="p">[</span><span class="m">2</span><span class="p">]</span><span class="m">-1</span><span class="p">)</span>
 <span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="n">rcode</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="o">=</span><span class="n">rfname</span><span class="p">,</span><span class="w"> </span><span class="n">append</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">)</span>
@@ -693,14 +693,14 @@ let alone read with understanding.</p>
 <span class="w">        </span><span class="n">headers</span><span class="p">,</span>
 <span class="w">        </span><span class="nf">substr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">rpart_start</span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="m">-1</span><span class="p">),</span>
 <span class="w">        </span><span class="nf">substr</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">rpart_start</span><span class="p">[</span><span class="m">1</span><span class="p">]</span><span class="o">+</span><span class="n">rpart_len</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="nf">nchar</span><span class="p">(</span><span class="n">f</span><span class="p">)),</span>
-<span class="w">        </span><span class="n">collapse</span><span class="o">=</span><span class="s">&quot;\n&quot;</span>
+<span class="w">        </span><span class="n">collapse</span><span class="o">=</span><span class="s">"\n"</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="w">    </span><span class="nf">cat</span><span class="p">(</span><span class="n">ccode</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="o">=</span><span class="n">cfname</span><span class="p">,</span><span class="w"> </span><span class="n">append</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">)</span>
 
-<span class="w">    </span><span class="c1"># prepare the &quot;R CMD SHLIB ...&quot; command:</span>
+<span class="w">    </span><span class="c1"># prepare the "R CMD SHLIB ..." command:</span>
 <span class="w">    </span><span class="n">shlibargs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span>
-<span class="w">        </span><span class="s">&quot;CMD&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;SHLIB&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nf">sprintf</span><span class="p">(</span><span class="s">&quot;-o %s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">libpath</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"CMD"</span><span class="p">,</span><span class="w"> </span><span class="s">"SHLIB"</span><span class="p">,</span>
+<span class="w">        </span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"-o %s"</span><span class="p">,</span><span class="w"> </span><span class="n">libpath</span><span class="p">),</span>
 <span class="w">        </span><span class="n">cfname</span><span class="p">,</span>
 <span class="w">        </span><span class="n">shlibargs</span>
 <span class="w">    </span><span class="p">)</span>
@@ -709,7 +709,7 @@ let alone read with understanding.</p>
 <span class="w">    </span><span class="n">retval</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kc">FALSE</span>
 <span class="w">    </span><span class="n">oldwd</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">setwd</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">)</span>
 <span class="w">    </span><span class="nf">tryCatch</span><span class="p">({</span>
-<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">libpath</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="nf">getLoadedDLLs</span><span class="p">(),</span><span class="w"> </span><span class="n">`[[`</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;path&quot;</span><span class="p">))</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">libpath</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="nf">getLoadedDLLs</span><span class="p">(),</span><span class="w"> </span><span class="n">`[[`</span><span class="p">,</span><span class="w"> </span><span class="s">"path"</span><span class="p">))</span>
 <span class="w">            </span><span class="nf">dyn.unload</span><span class="p">(</span><span class="n">libpath</span><span class="p">)</span>
 <span class="w">        </span><span class="nf">stopifnot</span><span class="p">(</span><span class="nf">system2</span><span class="p">(</span><span class="n">R</span><span class="p">,</span><span class="w"> </span><span class="n">shlibargs</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w">  </span><span class="c1"># 0 == success</span>
 <span class="w">        </span><span class="nf">dyn.load</span><span class="p">(</span><span class="n">libpath</span><span class="p">)</span>
@@ -720,7 +720,7 @@ let alone read with understanding.</p>
 <span class="w">    </span><span class="p">})</span>
 <span class="w">    </span><span class="nf">setwd</span><span class="p">(</span><span class="n">oldwd</span><span class="p">)</span>
 
-<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">retval</span><span class="p">)</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="s">&quot;error compiling file or executing R code therein&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">retval</span><span class="p">)</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="s">"error compiling file or executing R code therein"</span><span class="p">)</span>
 <span class="w">    </span><span class="nf">invisible</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="p">}</span>
 </pre></div>
@@ -807,7 +807,7 @@ see <a class="reference internal" href="#tab-sexp-types"><span class="std std-nu
 the <code class="file docutils literal notranslate"><span class="pre">inst/examples/sexptype.c</span></code> file from <strong class="program">cpackagedemo</strong>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_test_sexptype</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">Rprintf</span><span class="p">(</span><span class="s">&quot;type of x: %s (SEXPTYPE=%d)</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Rprintf</span><span class="p">(</span><span class="s">"type of x: %s (SEXPTYPE=%d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
 <span class="w">        </span><span class="n">Rf_type2char</span><span class="p">(</span><span class="n">TYPEOF</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span>
 <span class="w">        </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">TYPEOF</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="w">    </span><span class="p">);</span>
@@ -816,24 +816,24 @@ the <code class="file docutils literal notranslate"><span class="pre">inst/examp
 
 <span class="cm">/* R</span>
 <span class="cm">test_sexptype &lt;- function(x)</span>
-<span class="cm">    invisible(.Call(&quot;C_test_sexptype&quot;, x, PACKAGE=&quot;sexptype&quot;))</span>
+<span class="cm">    invisible(.Call("C_test_sexptype", x, PACKAGE="sexptype"))</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Example calls:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/sexptype.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/sexptype.c"</span><span class="p">)</span>
 <span class="nf">test_sexptype</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">10</span><span class="p">)</span>
 <span class="c1">## type of x: integer (SEXPTYPE=13)</span>
 <span class="nf">test_sexptype</span><span class="p">(</span><span class="kc">NA</span><span class="p">)</span>
 <span class="c1">## type of x: logical (SEXPTYPE=10)</span>
-<span class="nf">test_sexptype</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">)</span>
+<span class="nf">test_sexptype</span><span class="p">(</span><span class="s">"spam"</span><span class="p">)</span>
 <span class="c1">## type of x: character (SEXPTYPE=16)</span>
 </pre></div>
 </div>
 <p>We should refer to particular <code class="docutils literal notranslate"><span class="pre">SEXPTYPE</span></code>s
 via their descriptive names (constants; e.g., <code class="docutils literal notranslate"><span class="pre">STRSXP</span></code>),
 not their numeric identifiers (e.g., 16);
-see Section 1.1 of <span id="id13">[<a class="reference internal" href="999-bibliography.html#id13" title="R Development Core Team. (2026).  R Internals. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-ints.html.">69</a>]</span> for the complete list<a class="footnote-reference brackets" href="#footsexptype" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p>
+see Section 1.1 of <span class="bibtex-citation" id="id13">[<a class="reference internal" href="999-bibliography.html#id13" title="R Development Core Team. (2026).  R Internals. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-ints.html.">69</a>]</span> for the complete list<a class="footnote-reference brackets" href="#footsexptype" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>.</p>
 </div></div></section>
 <section id="accessing-elements-in-simple-atomic-vectors">
 <h3><span class="section-number">14.2.2. </span>Accessing elements in simple atomic vectors<a class="headerlink" href="#accessing-elements-in-simple-atomic-vectors" title="Link to this heading">¶</a></h3>
@@ -920,7 +920,7 @@ or return values, are discussed below.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_test_sharedmem</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` should be a non-empty vector of the type &#39;double&#39;&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` should be a non-empty vector of the type 'double'"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">REAL</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">REAL</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="c1">// never do it; always make a copy;</span>
 <span class="w">            </span><span class="c1">// the underlying array `x` may be shared by many objects</span>
@@ -930,12 +930,12 @@ or return values, are discussed below.</p>
 
 <span class="cm">/* R</span>
 <span class="cm">test_sharedmem &lt;- function(x)</span>
-<span class="cm">    invisible(.Call(&quot;C_test_sharedmem&quot;, x, PACKAGE=&quot;sharedmem&quot;))</span>
+<span class="cm">    invisible(.Call("C_test_sharedmem", x, PACKAGE="sharedmem"))</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Calling the foregoing function on an example vector:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/sharedmem.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/sharedmem.c"</span><span class="p">)</span>
 <span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span>
 <span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">y</span>
 <span class="nf">test_sharedmem</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
@@ -1036,7 +1036,7 @@ to compute the arithmetic mean of an <code class="docutils literal notranslate">
 <span class="w">            </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">else</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` should be a numeric vector&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` should be a numeric vector"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Rf_ScalarReal</span><span class="p">((</span><span class="n">k</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span><span class="o">?</span><span class="p">(</span><span class="n">ret</span><span class="o">/</span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">k</span><span class="p">)</span><span class="o">:</span><span class="n">NA_REAL</span><span class="p">);</span>
 <span class="p">}</span>
@@ -1046,7 +1046,7 @@ to compute the arithmetic mean of an <code class="docutils literal notranslate">
 <span class="cm">{</span>
 <span class="cm">    if (!is.numeric(x))  # neither integer nor double</span>
 <span class="cm">        x &lt;- as.numeric(x)  # convert to double (the same as as.double)</span>
-<span class="cm">    .Call(&quot;C_mean_naomit&quot;, x, PACKAGE=&quot;mean_naomit&quot;)</span>
+<span class="cm">    .Call("C_mean_naomit", x, PACKAGE="mean_naomit")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
@@ -1055,7 +1055,7 @@ to compute the arithmetic mean of an <code class="docutils literal notranslate">
 distinct types. Thus, they need to be handled separately
 (we could have convert them to <code class="docutils literal notranslate"><span class="pre">double</span></code>s at the R level too).
 Some tests:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/mean_naomit.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/mean_naomit.c"</span><span class="p">)</span>
 <span class="nf">mean_naomit</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1L</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_integer_</span><span class="p">,</span><span class="w"> </span><span class="m">3L</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_integer_</span><span class="p">,</span><span class="w"> </span><span class="m">5L</span><span class="p">))</span>
 <span class="c1">## [1] 3</span>
 <span class="nf">mean_naomit</span><span class="p">(</span><span class="nf">rep</span><span class="p">(</span><span class="kc">NA_real_</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">))</span>
@@ -1123,12 +1123,12 @@ from garbage collection while data are being prepared.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_square1</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// no need to call PROTECT(x), it is already in use</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` should be of the type &#39;double&#39;&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` should be of the type 'double'"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">xp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">REAL</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">SEXP</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PROTECT</span><span class="p">(</span><span class="n">Rf_allocVector</span><span class="p">(</span><span class="n">REALSXP</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">));</span><span class="w">  </span><span class="c1">// won&#39;t be GC&#39;d</span>
+<span class="w">    </span><span class="n">SEXP</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PROTECT</span><span class="p">(</span><span class="n">Rf_allocVector</span><span class="p">(</span><span class="n">REALSXP</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">));</span><span class="w">  </span><span class="c1">// won't be GC'd</span>
 <span class="w">    </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">yp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">REAL</span><span class="p">(</span><span class="n">y</span><span class="p">);</span>
 
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1145,7 +1145,7 @@ from garbage collection while data are being prepared.</p>
 <span class="cm">square1 &lt;- function(x)</span>
 <span class="cm">{</span>
 <span class="cm">    if (!is.double(x)) x &lt;- as.double(x)</span>
-<span class="cm">    .Call(&quot;C_square1&quot;, x, PACKAGE=&quot;square1&quot;)</span>
+<span class="cm">    .Call("C_square1", x, PACKAGE="square1")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
@@ -1154,7 +1154,7 @@ from garbage collection while data are being prepared.</p>
 <strong class="program">C</strong><code class="code docutils literal notranslate"><span class="pre">::</span></code><strong class="command">Rf_duplicate</strong>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_square2</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` should be of the type &#39;double&#39;&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` should be of the type 'double'"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PROTECT</span><span class="p">(</span><span class="n">Rf_duplicate</span><span class="p">(</span><span class="n">x</span><span class="p">));</span><span class="w">  </span><span class="c1">// OK; just replaces the pointer (address)</span>
 
@@ -1171,16 +1171,16 @@ from garbage collection while data are being prepared.</p>
 <span class="cm">square2 &lt;- function(x)</span>
 <span class="cm">{</span>
 <span class="cm">    if (!is.double(x)) x &lt;- as.double(x)</span>
-<span class="cm">    .Call(&quot;C_square2&quot;, x, PACKAGE=&quot;square2&quot;)</span>
+<span class="cm">    .Call("C_square2", x, PACKAGE="square2")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Some tests:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/square1.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/square1.c"</span><span class="p">)</span>
 <span class="nf">square1</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">-2</span><span class="p">,</span><span class="w"> </span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_real_</span><span class="p">))</span>
 <span class="c1">## [1]  4  1  0  1  4  9 16 NA</span>
-<span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/square2.c&quot;</span><span class="p">)</span>
+<span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/square2.c"</span><span class="p">)</span>
 <span class="nf">square2</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">-2</span><span class="p">,</span><span class="w"> </span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="kc">NA_real_</span><span class="p">))</span>
 <span class="c1">## [1]  4  1  0  1  4  9 16 NA</span>
 </pre></div>
@@ -1199,13 +1199,13 @@ We are of course fully responsible for releasing it via
 <p>Here is our version of the <strong class="command">which</strong> function.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_which1</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isLogical</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` should be of the type &#39;logical&#39;&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isLogical</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` should be of the type 'logical'"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">xp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LOGICAL</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
 
 <span class="w">    </span><span class="kt">size_t</span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">size_t</span><span class="p">));</span><span class="w">  </span><span class="c1">// conservative size</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;memory allocation error&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"memory allocation error"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">xp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">NA_LOGICAL</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">xp</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
@@ -1226,13 +1226,13 @@ We are of course fully responsible for releasing it via
 <span class="cm">which1 &lt;- function(x)</span>
 <span class="cm">{</span>
 <span class="cm">    if (!is.logical(x)) x &lt;- as.logical(x)</span>
-<span class="cm">    .Call(&quot;C_which1&quot;, x, PACKAGE=&quot;which1&quot;)</span>
+<span class="cm">    .Call("C_which1", x, PACKAGE="which1")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Some tests:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/which1.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/which1.c"</span><span class="p">)</span>
 <span class="nf">which1</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span>
 <span class="c1">## [1] 1 3 5</span>
 </pre></div>
@@ -1284,9 +1284,9 @@ foregoing function using <code class="docutils literal notranslate"><span class=
 from the language’s standard library.</p>
 <div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;deque&gt;</span>
 
-<span class="k">extern</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_which2</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_which2</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isLogical</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` should be of the type &#39;logical&#39;&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isLogical</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` should be of the type 'logical'"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">xp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LOGICAL</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
@@ -1306,20 +1306,20 @@ from the language’s standard library.</p>
 <span class="w">        </span><span class="n">yp</span><span class="p">[</span><span class="n">i</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">e</span><span class="o">+</span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="c1">// R uses 1-based indexing</span>
 
 <span class="w">    </span><span class="n">UNPROTECT</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w">  </span><span class="c1">// d&#39;s destructor will be called automatically</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w">  </span><span class="c1">// d's destructor will be called automatically</span>
 <span class="p">}</span>
 
 <span class="cm">/* R</span>
 <span class="cm">which2 &lt;- function(x)</span>
 <span class="cm">{</span>
 <span class="cm">    if (!is.logical(x)) x &lt;- as.logical(x)</span>
-<span class="cm">    .Call(&quot;C_which2&quot;, x, PACKAGE=&quot;which2&quot;)</span>
+<span class="cm">    .Call("C_which2", x, PACKAGE="which2")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Example calls:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/which2.cpp&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/which2.cpp"</span><span class="p">)</span>
 <span class="n">x</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">10</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0.5</span><span class="p">)</span>
 <span class="nf">stopifnot</span><span class="p">(</span><span class="nf">which</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nf">which1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 <span class="nf">stopifnot</span><span class="p">(</span><span class="nf">which</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nf">which2</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
@@ -1354,7 +1354,7 @@ on all its elements.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_firstlast</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isVector</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` must be a non-empty vector (atomic or generic)&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` must be a non-empty vector (atomic or generic)"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">SEXP</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PROTECT</span><span class="p">(</span><span class="n">Rf_allocVector</span><span class="p">(</span><span class="n">REALSXP</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span>
 <span class="w">        </span><span class="n">REAL</span><span class="p">(</span><span class="n">y</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">REAL</span><span class="p">(</span><span class="n">x</span><span class="p">)[</span><span class="mi">0</span><span class="p">];</span><span class="w">             </span><span class="c1">// first</span>
@@ -1373,19 +1373,19 @@ on all its elements.</p>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">else</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;other cases left as an exercise&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"other cases left as an exercise"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">R_NilValue</span><span class="p">;</span><span class="w">  </span><span class="c1">// avoid compiler warning</span>
 <span class="p">}</span>
 
 <span class="cm">/* R</span>
 <span class="cm">firstlast &lt;- function(x)</span>
-<span class="cm">    .Call(&quot;C_firstlast&quot;, x, PACKAGE=&quot;firstlast&quot;)</span>
+<span class="cm">    .Call("C_firstlast", x, PACKAGE="firstlast")</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Testing:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/firstlast.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/firstlast.c"</span><span class="p">)</span>
 <span class="nf">firstlast</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
 <span class="c1">## [1] 1 3</span>
 <span class="nf">firstlast</span><span class="p">(</span><span class="nf">list</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">),</span><span class="w"> </span><span class="m">6</span><span class="p">))</span>
@@ -1477,7 +1477,7 @@ of <em>bytes</em>, not including the trailing 0.</p>
 <p>It is thus best to leave the processing of strings to the
 dedicated libraries, e.g., <a class="reference external" href="https://icu.unicode.org/">ICU</a>
 or rely on functions from the <strong class="program">stringi</strong>
-package <span id="id22">[<a class="reference internal" href="999-bibliography.html#id6" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. URL: https://stringi.gagolewski.com/, DOI: 10.18637/jss.v103.i02.">27</a>]</span> at the R level.</p>
+package <span class="bibtex-citation" id="id22">[<a class="reference internal" href="999-bibliography.html#id6" title="Gagolewski, M. (2022).  stringi: Fast and portable character string processing in R. Journal of Statistical Software, 103(2):1–59. URL: https://stringi.gagolewski.com/, DOI: 10.18637/jss.v103.i02.">27</a>]</span> at the R level.</p>
 </div>
 <p>C strings can be converted to <code class="docutils literal notranslate"><span class="pre">CHARSXP</span></code>s by calling
 <strong class="program">C</strong><code class="code docutils literal notranslate"><span class="pre">::</span></code><strong class="command">Rf_mkCharCE</strong><code class="code docutils literal notranslate"><span class="pre">(stringbuf,</span> <span class="pre">CE_UTF8)</span></code>
@@ -1491,7 +1491,7 @@ e.g., using <strong class="program">C</strong><code class="code docutils literal
 </section>
 <section id="calling-r-functions-from-c">
 <h3><span class="section-number">14.2.7. </span>Calling R functions from C (**)<a class="headerlink" href="#calling-r-functions-from-c" title="Link to this heading">¶</a></h3>
-<p>Section 5.11 of <span id="id23">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> discusses ways to call R functions in C.
+<p>Section 5.11 of <span class="bibtex-citation" id="id23">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> discusses ways to call R functions in C.
 To understand them, we will first need to study the material
 from the remaining chapters of our book,
 i.e., environments and the related evaluation model.
@@ -1502,7 +1502,7 @@ implemented in C on objective functions written in R.</p>
 <span id="sec-xptr"></span><h3><span class="section-number">14.2.8. </span>External pointers (**)<a class="headerlink" href="#external-pointers" title="Link to this heading">¶</a></h3>
 <p>For storing arbitrary C pointers, there is a separate basic R type
 named <code class="docutils literal notranslate"><span class="pre">externalptr</span></code> (<code class="docutils literal notranslate"><span class="pre">SEXPTYPE</span></code> of <code class="docutils literal notranslate"><span class="pre">EXTPTRSXP</span></code>);
-see Section 5.13 of <span id="id24">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> for more details.
+see Section 5.13 of <span class="bibtex-citation" id="id24">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> for more details.
 We can use them to maintain dynamic data structures
 or resource handlers between calls to R functions.
 The problem with these is that pointers are passed as… pointers.
@@ -1523,7 +1523,7 @@ of arbitrary R objects:</p>
 <span class="k">class</span><span class="w"> </span><span class="nc">S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&lt;</span><span class="n">SEXP</span><span class="o">&gt;</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="o">:</span><span class="w"> </span><span class="o">~</span><span class="n">S</span><span class="p">()</span>
-<span class="w">    </span><span class="p">{</span><span class="w">   </span><span class="c1">// destructor: release all SEXPs so that they can be GC&#39;d</span>
+<span class="w">    </span><span class="p">{</span><span class="w">   </span><span class="c1">// destructor: release all SEXPs so that they can be GC'd</span>
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">SEXP</span><span class="w"> </span><span class="n">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">front</span><span class="p">();</span>
 <span class="w">            </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">pop_front</span><span class="p">();</span>
@@ -1535,15 +1535,15 @@ of arbitrary R objects:</p>
 <span class="n">S</span><span class="o">*</span><span class="w"> </span><span class="nf">get_stack_pointer</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">check_zero</span><span class="o">=</span><span class="nb">true</span><span class="p">)</span><span class="w">  </span><span class="c1">// internal function</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">TYPEOF</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">EXTPTRSXP</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;not an external pointer&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"not an external pointer"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">SEXP</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R_ExternalPtrTag</span><span class="p">(</span><span class="n">s</span><span class="p">);</span><span class="w">  </span><span class="c1">// our convention, this can be anything</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">TYPEOF</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CHARSXP</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">strcmp</span><span class="p">(</span><span class="n">CHAR</span><span class="p">(</span><span class="n">tag</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;stack&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;not a stack&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">TYPEOF</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CHARSXP</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">strcmp</span><span class="p">(</span><span class="n">CHAR</span><span class="p">(</span><span class="n">tag</span><span class="p">),</span><span class="w"> </span><span class="s">"stack"</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"not a stack"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">S</span><span class="o">*</span><span class="w"> </span><span class="n">sp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">S</span><span class="o">*</span><span class="p">)</span><span class="n">R_ExternalPtrAddr</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">check_zero</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">sp</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;address is 0&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"address is 0"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sp</span><span class="p">;</span>
 <span class="p">}</span>
@@ -1558,24 +1558,24 @@ of arbitrary R objects:</p>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="k">extern</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_create</span><span class="p">()</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_create</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">S</span><span class="o">*</span><span class="w"> </span><span class="n">sp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">S</span><span class="p">();</span><span class="w">  </span><span class="c1">// stack pointer</span>
 <span class="w">    </span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PROTECT</span><span class="p">(</span>
-<span class="w">        </span><span class="n">R_MakeExternalPtr</span><span class="p">((</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="cm">/*tag*/</span><span class="n">mkChar</span><span class="p">(</span><span class="s">&quot;stack&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">R_NilValue</span><span class="p">)</span>
+<span class="w">        </span><span class="n">R_MakeExternalPtr</span><span class="p">((</span><span class="kt">void</span><span class="o">*</span><span class="p">)</span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="cm">/*tag*/</span><span class="n">mkChar</span><span class="p">(</span><span class="s">"stack"</span><span class="p">),</span><span class="w"> </span><span class="n">R_NilValue</span><span class="p">)</span>
 <span class="w">    </span><span class="p">);</span>
 <span class="w">    </span><span class="n">R_RegisterCFinalizerEx</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">stack_finaliser</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">);</span><span class="w">  </span><span class="c1">// auto-called on GC</span>
 <span class="w">    </span><span class="n">UNPROTECT</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="k">extern</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_empty</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_empty</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">S</span><span class="o">*</span><span class="w"> </span><span class="n">sp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_stack_pointer</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Rf_ScalarLogical</span><span class="p">(</span><span class="n">sp</span><span class="o">-&gt;</span><span class="n">empty</span><span class="p">());</span>
 <span class="p">}</span>
 
-<span class="k">extern</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_push</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">obj</span><span class="p">)</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_push</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">obj</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">S</span><span class="o">*</span><span class="w"> </span><span class="n">sp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_stack_pointer</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
 <span class="w">    </span><span class="n">R_PreserveObject</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
@@ -1583,11 +1583,11 @@ of arbitrary R objects:</p>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">R_NilValue</span><span class="p">;</span>
 <span class="p">}</span>
 
-<span class="k">extern</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_pop</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">C_stack_pop</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">S</span><span class="o">*</span><span class="w"> </span><span class="n">sp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_stack_pointer</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sp</span><span class="o">-&gt;</span><span class="n">empty</span><span class="p">())</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;stack is empty&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"stack is empty"</span><span class="p">);</span>
 <span class="w">    </span><span class="n">SEXP</span><span class="w"> </span><span class="n">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sp</span><span class="o">-&gt;</span><span class="n">front</span><span class="p">();</span>
 <span class="w">    </span><span class="n">sp</span><span class="o">-&gt;</span><span class="n">pop_front</span><span class="p">();</span>
 <span class="w">    </span><span class="n">R_ReleaseObject</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
@@ -1596,34 +1596,34 @@ of arbitrary R objects:</p>
 
 <span class="cm">/* R</span>
 <span class="cm">stack_create &lt;- function()</span>
-<span class="cm">    .Call(&quot;C_stack_create&quot;, PACKAGE=&quot;stack&quot;)</span>
+<span class="cm">    .Call("C_stack_create", PACKAGE="stack")</span>
 
 <span class="cm">stack_empty &lt;- function(s)</span>
-<span class="cm">    .Call(&quot;C_stack_empty&quot;, s, PACKAGE=&quot;stack&quot;)</span>
+<span class="cm">    .Call("C_stack_empty", s, PACKAGE="stack")</span>
 
 <span class="cm">stack_push &lt;- function(s, obj)</span>
-<span class="cm">    .Call(&quot;C_stack_push&quot;, s, obj, PACKAGE=&quot;stack&quot;)</span>
+<span class="cm">    .Call("C_stack_push", s, obj, PACKAGE="stack")</span>
 
 <span class="cm">stack_pop &lt;- function(s)</span>
-<span class="cm">    .Call(&quot;C_stack_pop&quot;, s, PACKAGE=&quot;stack&quot;)</span>
+<span class="cm">    .Call("C_stack_pop", s, PACKAGE="stack")</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Note how we preserve R objects from garbage collection.
 Some tests:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/stack.cpp&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/stack.cpp"</span><span class="p">)</span>
 <span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">stack_create</span><span class="p">()</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-<span class="c1">## &lt;pointer: 0x55b2ec069360&gt;</span>
+<span class="c1">## &lt;pointer: 0x5591db696810&gt;</span>
 <span class="nf">typeof</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-<span class="c1">## [1] &quot;externalptr&quot;</span>
-<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;one&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;two&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Spanish Inquisition&quot;</span><span class="p">))</span>
+<span class="c1">## [1] "externalptr"</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"one"</span><span class="p">,</span><span class="w"> </span><span class="s">"two"</span><span class="p">,</span><span class="w"> </span><span class="s">"Spanish Inquisition"</span><span class="p">))</span>
 <span class="w">    </span><span class="nf">stack_push</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
 <span class="kr">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">stack_empty</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
 <span class="w">    </span><span class="nf">print</span><span class="p">(</span><span class="nf">stack_pop</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
-<span class="c1">## [1] &quot;Spanish Inquisition&quot;</span>
-<span class="c1">## [1] &quot;two&quot;</span>
-<span class="c1">## [1] &quot;one&quot;</span>
+<span class="c1">## [1] "Spanish Inquisition"</span>
+<span class="c1">## [1] "two"</span>
+<span class="c1">## [1] "one"</span>
 </pre></div>
 </div>
 </div></div><p>Note that pointers are not serialisable. They cannot be saved
@@ -1673,7 +1673,7 @@ is of a given class:</p>
 <span class="n">SEXP</span><span class="w"> </span><span class="nf">C_isofclass</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">SEXP</span><span class="w"> </span><span class="n">class</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isString</span><span class="p">(</span><span class="n">class</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">class</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`class` must be a single string&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`class` must be a single string"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isObject</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w">  </span><span class="c1">// is the class attribute set at all?</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Rf_ScalarLogical</span><span class="p">(</span><span class="n">FALSE</span><span class="p">);</span>
@@ -1690,15 +1690,15 @@ is of a given class:</p>
 
 <span class="cm">/* R</span>
 <span class="cm">isofclass &lt;- function(x, class)</span>
-<span class="cm">    .Call(&quot;C_isofclass&quot;, x, class, PACKAGE=&quot;isofclass&quot;)</span>
+<span class="cm">    .Call("C_isofclass", x, class, PACKAGE="isofclass")</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Some tests:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/isofclass.c&quot;</span><span class="p">)</span>
-<span class="nf">isofclass</span><span class="p">(</span><span class="nf">Sys.time</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;POSIXct&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/isofclass.c"</span><span class="p">)</span>
+<span class="nf">isofclass</span><span class="p">(</span><span class="nf">Sys.time</span><span class="p">(),</span><span class="w"> </span><span class="s">"POSIXct"</span><span class="p">)</span>
 <span class="c1">## [1] TRUE</span>
-<span class="nf">isofclass</span><span class="p">(</span><span class="nf">cbind</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">11</span><span class="o">:</span><span class="m">15</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;matrix&quot;</span><span class="p">)</span>
+<span class="nf">isofclass</span><span class="p">(</span><span class="nf">cbind</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">11</span><span class="o">:</span><span class="m">15</span><span class="p">),</span><span class="w"> </span><span class="s">"matrix"</span><span class="p">)</span>
 <span class="c1">## [1] FALSE</span>
 </pre></div>
 </div>
@@ -1731,7 +1731,7 @@ attribute is set to <code class="docutils literal notranslate"><span class="pre"
 of occurrences of each factor level is given below.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_table1</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isFactor</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` is not a &#39;factor&#39; object&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isFactor</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="w"> </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` is not a 'factor' object"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">xp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INTEGER</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">  </span><span class="c1">// `x` is INTSXP</span>
@@ -1746,7 +1746,7 @@ of occurrences of each factor level is given below.</p>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">j</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">&lt;</span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">xp</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">NA_INTEGER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">xp</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">xp</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
-<span class="w">                </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;malformed factor&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">// better safe than sorry</span>
+<span class="w">                </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"malformed factor"</span><span class="p">);</span><span class="w">  </span><span class="c1">// better safe than sorry</span>
 <span class="w">            </span><span class="n">yp</span><span class="p">[</span><span class="n">xp</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="mi">-1</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span><span class="w">  </span><span class="c1">// levels are 1..k, but C needs 0..k-1</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
@@ -1760,14 +1760,14 @@ of occurrences of each factor level is given below.</p>
 <span class="cm">table1 &lt;- function(x)</span>
 <span class="cm">{</span>
 <span class="cm">    if (!is.factor(x)) x &lt;- as.factor(x)</span>
-<span class="cm">    .Call(&quot;C_table1&quot;, x, PACKAGE=&quot;table1&quot;)</span>
+<span class="cm">    .Call("C_table1", x, PACKAGE="table1")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Testing:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/table1.c&quot;</span><span class="p">)</span>
-<span class="nf">table1</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;eggs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bacon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spam&quot;</span><span class="p">))</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/table1.c"</span><span class="p">)</span>
+<span class="nf">table1</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="kc">NA</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"eggs"</span><span class="p">,</span><span class="w"> </span><span class="s">"bacon"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">,</span><span class="w"> </span><span class="s">"spam"</span><span class="p">))</span>
 <span class="c1">## bacon  eggs  spam</span>
 <span class="c1">##     2     1     4</span>
 </pre></div>
@@ -1813,7 +1813,7 @@ manually, though.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_transpose</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isMatrix</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">Rf_isReal</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`x` must be a real matrix&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`x` must be a real matrix"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rf_nrows</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rf_ncols</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
@@ -1844,18 +1844,18 @@ manually, though.</p>
 <span class="cm">{</span>
 <span class="cm">    if (!is.matrix(x)) x &lt;- as.matrix(x)</span>
 <span class="cm">    if (!is.double(x)) x[] &lt;- as.double(x)  # preserves attributes</span>
-<span class="cm">    .Call(&quot;C_transpose&quot;, x, PACKAGE=&quot;transpose&quot;)</span>
+<span class="cm">    .Call("C_transpose", x, PACKAGE="transpose")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Testing:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/transpose.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/transpose.c"</span><span class="p">)</span>
 <span class="nf">transpose</span><span class="p">(</span><span class="nf">cbind</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">)))</span>
 <span class="c1">##      [,1] [,2] [,3] [,4]</span>
 <span class="c1">## [1,]    1    2    3    4</span>
 <span class="c1">## [2,]    5    6    7    8</span>
-<span class="nf">transpose</span><span class="p">(</span><span class="n">Titanic</span><span class="p">[,</span><span class="w"> </span><span class="s">&quot;Male&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Adult&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">])</span>
+<span class="nf">transpose</span><span class="p">(</span><span class="n">Titanic</span><span class="p">[,</span><span class="w"> </span><span class="s">"Male"</span><span class="p">,</span><span class="w"> </span><span class="s">"Adult"</span><span class="p">,</span><span class="w"> </span><span class="p">])</span>
 <span class="c1">##     1st 2nd 3rd Crew</span>
 <span class="c1">## No  118 154 387  670</span>
 <span class="c1">## Yes  57  14  75  192</span>
@@ -1904,7 +1904,7 @@ over <strong class="program">C</strong><code class="code docutils literal notran
 <p><strong class="program">C</strong><code class="code docutils literal notranslate"><span class="pre">::</span></code><strong class="command">unif_rand</strong> returns
 a single pseudorandom deviate from the uniform distribution
 on the unit interval. It is the basis for generating numbers
-from all other supported distributions (Section 6.7.1 of <span id="id25">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>).
+from all other supported distributions (Section 6.7.1 of <span class="bibtex-citation" id="id25">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>).
 It uses the same pseudorandom generator as we described
 in <a class="reference internal" href="120-numeric.html#sec-pseudorandom"><span class="std std-numref">Section 2.1.5</span></a>. To read and memorise
 its seed (the `<code class="docutils literal notranslate"><span class="pre">.Random.seed</span></code>` object in the global environment),
@@ -1922,11 +1922,11 @@ at the beginning and the end of our function, respectively.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">SEXP</span><span class="w"> </span><span class="nf">C_randombits</span><span class="p">(</span><span class="n">SEXP</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Rf_isInteger</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">XLENGTH</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;`n` should be a single integer&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"`n` should be a single integer"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INTEGER</span><span class="p">(</span><span class="n">n</span><span class="p">)[</span><span class="mi">0</span><span class="p">];</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NA_INTEGER</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">_n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
-<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">&quot;incorrect `n`&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Rf_error</span><span class="p">(</span><span class="s">"incorrect `n`"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">SEXP</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PROTECT</span><span class="p">(</span><span class="n">Rf_allocVector</span><span class="p">(</span><span class="n">INTSXP</span><span class="p">,</span><span class="w"> </span><span class="n">_n</span><span class="p">));</span>
 <span class="w">    </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">yp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INTEGER</span><span class="p">(</span><span class="n">y</span><span class="p">);</span>
@@ -1945,20 +1945,20 @@ at the beginning and the end of our function, respectively.</p>
 <span class="cm">randombits &lt;- function(n)</span>
 <span class="cm">{</span>
 <span class="cm">    if (!is.integer(n)) n &lt;- as.integer(n)</span>
-<span class="cm">    .Call(&quot;C_randombits&quot;, n, PACKAGE=&quot;randombits&quot;)</span>
+<span class="cm">    .Call("C_randombits", n, PACKAGE="randombits")</span>
 <span class="cm">}</span>
 <span class="cm">R */</span>
 </pre></div>
 </div>
 <p>Let’s play around with it:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">&quot;~/R/cpackagedemo/inst/examples/randombits.c&quot;</span><span class="p">)</span>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">csource</span><span class="p">(</span><span class="s">"~/R/cpackagedemo/inst/examples/randombits.c"</span><span class="p">)</span>
 <span class="nf">set.seed</span><span class="p">(</span><span class="m">123</span><span class="p">);</span><span class="w"> </span><span class="nf">randombits</span><span class="p">(</span><span class="m">10</span><span class="p">)</span>
 <span class="c1">##  [1] 0 1 0 1 1 0 1 1 1 0</span>
 <span class="nf">randombits</span><span class="p">(</span><span class="m">10</span><span class="p">)</span>
 <span class="c1">##  [1] 1 0 1 1 0 1 0 0 0 1</span>
 <span class="nf">set.seed</span><span class="p">(</span><span class="m">123</span><span class="p">);</span><span class="w"> </span><span class="nf">randombits</span><span class="p">(</span><span class="m">20</span><span class="p">)</span>
 <span class="c1">##  [1] 0 1 0 1 1 0 1 1 1 0 1 0 1 1 0 1 0 0 0 1</span>
-<span class="nf">set.seed</span><span class="p">(</span><span class="m">123</span><span class="p">);</span><span class="w"> </span><span class="nf">as.integer</span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">20</span><span class="p">)</span><span class="o">&gt;</span><span class="m">0.5</span><span class="p">)</span><span class="w">  </span><span class="c1"># it&#39;s the same &quot;algorithm&quot;</span>
+<span class="nf">set.seed</span><span class="p">(</span><span class="m">123</span><span class="p">);</span><span class="w"> </span><span class="nf">as.integer</span><span class="p">(</span><span class="nf">runif</span><span class="p">(</span><span class="m">20</span><span class="p">)</span><span class="o">&gt;</span><span class="m">0.5</span><span class="p">)</span><span class="w">  </span><span class="c1"># it's the same "algorithm"</span>
 <span class="c1">##  [1] 0 1 0 1 1 0 1 1 1 0 1 0 1 1 0 1 0 0 0 1</span>
 </pre></div>
 </div>
@@ -1974,7 +1974,7 @@ In the case of ambiguity, return a randomly chosen candidate.</p>
 </div></div></section>
 <section id="mathematical-functions-from-the-r-api">
 <h3><span class="section-number">14.4.3. </span>Mathematical functions from the R API<a class="headerlink" href="#mathematical-functions-from-the-r-api" title="Link to this heading">¶</a></h3>
-<p>Section 6.7 of <span id="id26">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>
+<p>Section 6.7 of <span class="bibtex-citation" id="id26">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span>
 lists the available statistical distribution functions,
 mathematical routines and constants, and other numerical
 utilities.</p>
@@ -1984,7 +1984,7 @@ utilities.</p>
 <p>A package may use header files from another package.
 For this to be possible, it must include the dependency name
 in the <code class="docutils literal notranslate"><span class="pre">LinkingTo</span></code> field of its <code class="file docutils literal notranslate"><span class="pre">DESCRIPTION</span></code> file;
-see <span id="id27">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> for discussion.</p>
+see <span class="bibtex-citation" id="id27">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> for discussion.</p>
 <div class="proof proof-type-exercise" id="id61">
 
     <div class="proof-title">
@@ -2008,7 +2008,7 @@ For maximum portability across different platforms,
 which is overall challenging to ensure when we do not wish to exclude
 Win***s users, we might be required to author custom
 <code class="file docutils literal notranslate"><span class="pre">configure</span></code> (and <code class="file docutils literal notranslate"><span class="pre">configure.win</span></code>) scripts.
-For more information, see <span id="id28">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> which discusses,
+For more information, see <span class="bibtex-citation" id="id28">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> which discusses,
 amongst others, how to use OpenMP<a class="footnote-reference brackets" href="#footopenmp" id="id29" role="doc-noteref"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></a> in our projects.</p>
 </section>
 </section>
@@ -2057,7 +2057,7 @@ of matrix elements?</p></li>
         <span class="proof-type">Exercise 14.31</span>
         
     </div><div class="proof-content">
-<p>(*) Read <em>Writing R Extensions</em> <span id="id30">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> in its entirety.</p>
+<p>(*) Read <em>Writing R Extensions</em> <span class="bibtex-citation" id="id30">[<a class="reference internal" href="999-bibliography.html#id15" title="R Development Core Team. (2026).  Writing R Extensions. URL: https://CRAN.R-project.org/doc/manuals/r-release/R-exts.html.">66</a>]</span> in its entirety.</p>
 </div></div><div class="proof proof-type-exercise" id="id65">
 
     <div class="proof-title">
@@ -2083,7 +2083,7 @@ languages, such as Java.</p>
 that programmers have spent far too much time worrying
 about efficiency in the wrong places and at the wrong times;
 premature optimisation is the root of all
-evil (or at least most of it) in programming” <span id="id7">[<a class="reference internal" href="999-bibliography.html#id74" title="Knuth, D.E. (1974).  Computer programming as an art. Communications of the ACM, 17(12):667–673. URL: https://www.cs.tufts.edu/~nr/cs257/archive/don-knuth/as-an-art.pdf.">40</a>]</span>.</p>
+evil (or at least most of it) in programming” <span class="bibtex-citation" id="id7">[<a class="reference internal" href="999-bibliography.html#id74" title="Knuth, D.E. (1974).  Computer programming as an art. Communications of the ACM, 17(12):667–673. URL: https://www.cs.tufts.edu/~nr/cs257/archive/don-knuth/as-an-art.pdf.">40</a>]</span>.</p>
 </aside>
 <aside class="footnote brackets" id="rcpp" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
@@ -2094,7 +2094,7 @@ with R objects more pleasant for some users.</p>
 </aside>
 <aside class="footnote brackets" id="noaltrep" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
-<p>Thus, we will not discuss the ALTREP <span id="id8">[<a class="reference internal" href="999-bibliography.html#id69" title="Tierney, L., Becker, G., and Kalibera, T. (2018).  ALTREP: Alternative Representations for R Objects. URL: https://svn.r-project.org/R/branches/ALTREP/ALTREP.html.">56</a>]</span>
+<p>Thus, we will not discuss the ALTREP <span class="bibtex-citation" id="id8">[<a class="reference internal" href="999-bibliography.html#id69" title="Tierney, L., Becker, G., and Kalibera, T. (2018).  ALTREP: Alternative Representations for R Objects. URL: https://svn.r-project.org/R/branches/ALTREP/ALTREP.html.">56</a>]</span>
 representation of objects, ways to deal with environments
 or pairlists, etc.</p>
 </aside>
@@ -2127,7 +2127,7 @@ that invokes our <strong class="command">.Call</strong>.</p>
 (the lower 32 payload bits are equal to 1954, decimally);
 see <code class="file docutils literal notranslate"><span class="pre">src/arithmetic.c</span></code> in R’s source code.
 The payload propagation is not fully covered by the current
-IEEE 754 floating point standard; see <span id="id17">[<a class="reference internal" href="999-bibliography.html#id75" title="Fog, A. (2018).  NaN Payload Propagation – Unresolved Issues. URL: https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/nan-propagation.pdf.">23</a>]</span>
+IEEE 754 floating point standard; see <span class="bibtex-citation" id="id17">[<a class="reference internal" href="999-bibliography.html#id75" title="Fog, A. (2018).  NaN Payload Propagation – Unresolved Issues. URL: https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/nan-propagation.pdf.">23</a>]</span>
 for discussion. Reliance on such behaviour will thus make
 our code platform-dependent. R itself sometimes does that;
 theoretically, this may cause <code class="docutils literal notranslate"><span class="pre">NA</span></code>s to be converted
@@ -2215,7 +2215,7 @@ than starting a process that spawns many child threads.</p>
               Some rights reserved. Licensed under <a href='https://creativecommons.org/licenses/by-nc-nd/4.0'>CC BY-NC-ND 4.0</a>.
               Built with <a href="https://sphinx-doc.org/">Sphinx</a>
               and a customised <a href="https://github.com/pradyunsg/furo">Furo</a> theme.
-              Last updated on 2026-07-30T15:11:17+0200.
+              Last updated on 2026-11-30T10:46:15+0100.
               This site will never display any ads: it is a non-profit project.
               It does not collect any data.
             </div>
@@ -2281,8 +2281,8 @@ than starting a process that spawns many child threads.</p>
     </aside>
   </div>
 </div><script src="../_static/documentation_options.js?v=e562d664"></script>
-    <script src="../_static/doctools.js?v=9bcbadda"></script>
-    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/proof.js"></script>
     <script src="../_static/katex.min.js?v=5cc8ed51"></script>
